@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#43b02a"><title>PatPesa</title>
+<style>
+:root{--g:#43b02a;--d:#2e7d1e;--bg:#f2f4f2}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);margin:0;color:#222}
+.w{max-width:440px;margin:auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:70px}
+.top{background:linear-gradient(160deg,var(--g),var(--d));color:#fff;padding:18px 16px 60px;border-radius:0 0 24px 24px}
+.top h1{margin:0;font-size:22px;letter-spacing:.5px}.top small{opacity:.85}
+.row{display:flex;justify-content:space-between;align-items:center}
+.balcard{background:#fff;margin:-44px 14px 12px;border-radius:14px;padding:16px;box-shadow:0 3px 10px #0002}
+.balcard .lbl{color:#777;font-size:13px}
+.bal{font-size:30px;font-weight:800;color:var(--d)}
+.eye{background:none;border:0;color:var(--d);width:auto;margin:0;padding:4px;font-size:13px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px}
+.tile{background:#fff;border-radius:12px;padding:16px 8px;text-align:center;font-weight:600;box-shadow:0 1px 4px #0001;cursor:pointer}
+.tile i{display:block;font-style:normal;font-size:26px;margin-bottom:4px}
+.card{background:#fff;border-radius:14px;padding:14px;margin:12px 14px;box-shadow:0 1px 4px #0001}
+.card h3{margin:0 0 8px;color:var(--d)}
+input{width:100%;padding:13px;margin:5px 0;font-size:16px;border:0;border-bottom:2px solid #cfd8cf;background:#fafafa;border-radius:6px 6px 0 0;outline:0}
+input:focus{border-color:var(--g)}
+button.p{width:100%;padding:14px;margin:8px 0 2px;background:var(--g);color:#fff;border:0;border-radius:28px;font-size:16px;font-weight:700;cursor:pointer}
+button.s{width:100%;padding:12px;margin:6px 0;background:#fff;color:var(--d);border:2px solid var(--g);border-radius:28px;font-weight:700;cursor:pointer}
+.msg{padding:10px;border-radius:10px;margin:10px 14px;font-size:14px}
+.ok{background:#e3f4df;color:#1d5a12}.bad{background:#fde4e4;color:#8a1c1c}
+.tx{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:13px}
+.tx small{color:#888;display:block}.in{color:var(--d);font-weight:700}.out{color:#c62828;font-weight:700}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;display:flex;box-shadow:0 -2px 8px #0002}
+.nav b{flex:1;text-align:center;padding:10px 0;font-size:12px;color:#777;cursor:pointer}
+.nav b.on{color:var(--g)}
+.hide{display:none}.ct{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}.av{width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}.ct small{color:#888;display:block}.ct .x{margin-left:auto;color:#c62828;padding:6px}
+.note{font-size:11px;opacity:.85}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{padding:6px 12px;border-radius:16px;background:#eef3ed;color:#555;font-size:13px;cursor:pointer}.chip.on{background:var(--g);color:#fff}.tx{cursor:pointer}
+body.dark{--bg:#121812;background:#121812;color:#e6ebe6;--d:#7ddc63}
+body.dark .w{background:#121812}
+body.dark .card,body.dark .balcard,body.dark .tile,body.dark .nav{background:#1c251c;color:#e6ebe6}
+body.dark input{background:#243024;color:#e6ebe6;border-color:#3a4a3a}
+body.dark .tx,body.dark .ct{border-color:#2d3a2d}
+body.dark .chip{background:#2a362a;color:#bbb}body.dark .chip.on{background:var(--g);color:#fff}
+body.dark button.s{background:#1c251c;color:#7ddc63}
+body.dark .ok{background:#1f3a1a;color:#b8eaa8}body.dark .bad{background:#3d1f1f;color:#f3b3b3}
+body.dark .lbl,body.dark .note,body.dark small,body.dark .nav b,body.dark .ct small{color:#9aa79a!important}
+body.dark .nav b.on{color:#7ddc63!important}
+body.dark .top{background:linear-gradient(160deg,#2e7d1e,#17400f)}
+.tg{background:#ffffff33;border:0;color:#fff;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer;margin-left:8px}
+
+select{width:100%;padding:13px;margin:5px 0;font-size:16px;border:0;border-bottom:2px solid #cfd8cf;background:#fafafa;border-radius:6px 6px 0 0;outline:0}
+.grid{grid-template-columns:repeat(3,1fr)!important}.tile{padding:12px 4px!important;font-size:12.5px}.tile i{font-size:22px!important}
+.mini{background:var(--g);color:#fff;border:0;border-radius:14px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;margin:2px}
+.mini.no{background:#fff;color:#c62828;border:1px solid #c62828}
+.badge{padding:3px 8px;border-radius:10px;font-size:11px;font-weight:700;background:#fff3cd;color:#8a6d00}.badge.paid{background:#e3f4df;color:#1d5a12}.badge.declined,.badge.cancelled{background:#fde4e4;color:#8a1c1c}
+.pot{border:1px solid #e3e8e3;border-radius:12px;padding:10px;margin:8px 0}
+.prog{height:8px;background:#e3e8e3;border-radius:6px;margin:6px 0;overflow:hidden}.prog i{display:block;height:100%;background:var(--g)}
+.qrb{text-align:center}canvas#qr_c{background:#fff;padding:8px;border-radius:8px;max-width:100%}
+video#qv{width:100%;border-radius:10px}
+.sub{font-weight:700;margin-top:10px;color:var(--d)}
+body.dark select{background:#243024;color:#e6ebe6;border-color:#3a4a3a}
+body.dark .pot{border-color:#2d3a2d}body.dark .prog{background:#2d3a2d}body.dark .mini.no{background:#1c251c}
+body.quick #app input[type=password]{display:none}
+.qb{display:inline-block;background:#ffc107;color:#222;font-size:11px;font-weight:800;padding:3px 9px;border-radius:12px;margin-left:6px;cursor:pointer;letter-spacing:.5px;animation:pulse 2s infinite}
+.qb.hide{display:none}
+@keyframes pulse{50%{opacity:.7}}
+</style></head><body><div class="w">
+<div class="top"><div class="row"><h1>PatPesa</h1><span><span class="note">Demo wallet</span><button class="tg" id="tg" onclick="toggleDark()">&#127769; Dark</button></span></div>
+<small id="who">Welcome</small> <span id="qbadge" class="qb hide" onclick="quickToggle()" title="Tap to turn off">&#9889; QUICK MODE</span> <small id="ph"></small></div>
+<div id="msg"></div>
+
+<div id="auth" class="card" style="margin-top:14px">
+ <h3>Sign in</h3>
+ <input id="phone" placeholder="Phone (07XXXXXXXX)" inputmode="tel">
+ <input id="pin" type="password" placeholder="PIN" maxlength="4" inputmode="numeric">
+ <input id="name" placeholder="Name (for registering)">
+ <button class="p" onclick="login()">Log in</button>
+ <button class="s" id="bio_btn" onclick="bioLogin()">&#128274; Log in with fingerprint / face</button>
+ <button class="s" onclick="registerUser()">Register</button>
+ <button class="s" style="border-style:dashed" onclick="simulate()">&#9654; Simulator (try demo)</button>
+ <div class="note" style="color:#777">Not connected to real M-Pesa. Data stays in this browser.</div>
+</div>
+
+<div id="app" class="hide">
+ <div id="s_home">
+  <div class="note" style="margin:8px 14px"><button class="s" id="qk_set" onclick="quickToggle()">Turn on Quick mode</button>
+  <button class="s" id="bio_set" onclick="bioToggle()">Enable fingerprint / face login</button></div>
+  <div class="note" id="demobar" style="margin:8px 14px;color:#777">Demo data stored locally. <a href="#" onclick="resetAll();return false" style="color:#c62828">Reset all data</a></div>
+  <div class="balcard"><div class="row"><span class="lbl">PatPesa balance</span>
+   <button class="eye" onclick="tog()">Show/Hide</button></div><div class="bal" id="bal"></div></div>
+  <div class="grid">
+   <div class="tile" onclick="show('s_send')"><i>&#10148;</i>Send money</div>
+   <div class="tile" onclick="show('s_req')"><i>&#8681;</i>Request</div>
+   <div class="tile" onclick="show('s_bill')"><i>&#9993;</i>Pay bill</div>
+   <div class="tile" onclick="show('s_air')"><i>&#9742;</i>Airtime</div>
+   <div class="tile" onclick="show('s_pots')"><i>&#9733;</i>Savings</div>
+   <div class="tile" onclick="show('s_loan')"><i>&#9878;</i>Overdraft</div>
+   <div class="tile" onclick="show('s_qr')"><i>&#9638;</i>QR code</div>
+   <div class="tile" onclick="show('s_sched')"><i>&#9200;</i>Scheduled</div>
+   <div class="tile" onclick="show('s_agent')"><i>&#9962;</i>Agent</div>
+   <div class="tile" onclick="show('s_top')"><i>&#43;</i>Top up</div>
+   <div class="tile" onclick="show('s_chk')"><i>&#9776;</i>Check balance</div>
+   <div class="tile" onclick="show('s_hist')"><i>&#8635;</i>History</div>
+  </div>
+  <div class="card"><h3>Recent</h3><div id="recent"></div></div>
+ </div>
+ <div id="s_send" class="card hide"><h3>Send money</h3>
+  <input id="to" placeholder="Recipient phone" inputmode="tel">
+  <button class="s" onclick="openPicker()">Choose from contacts</button>
+  <input id="amt" type="number" min="1" placeholder="Amount (KES)">
+  <button class="p" onclick="preview()">Continue</button></div>
+ <div id="s_pick" class="card hide"><h3>Contacts</h3>
+  <input id="cq" placeholder="Search name or number" oninput="renderContacts()">
+  <div id="clist"></div>
+  <div class="note" style="color:#777;margin-top:8px">Add a contact</div>
+  <input id="cn" placeholder="Name"><input id="cp" placeholder="Phone 07XXXXXXXX" inputmode="tel">
+  <button class="p" onclick="addContact()">Save contact</button>
+  <button class="s" id="impbtn" onclick="importPhone()">Import from phone</button>
+  <button class="s" onclick="show(pkB)">Back</button></div>
+ <div id="s_prev" class="card hide"><h3>Confirm transaction</h3>
+  <div class="tx"><span>Send to</span><b id="pv_to"></b></div>
+  <div class="tx"><span>Recipient name</span><b id="pv_name"></b></div>
+  <div class="tx"><span>Amount</span><b id="pv_amt"></b></div>
+  <div class="tx"><span>Fee</span><b id="pv_fee"></b></div>
+  <div class="tx"><span>Total deducted</span><b id="pv_tot"></b></div>
+  <div class="tx"><span>Balance after</span><b id="pv_after"></b></div>
+  <input id="pv_pin" type="password" placeholder="Enter your PIN to confirm" maxlength="4" inputmode="numeric">
+  <button class="p" onclick="send()">Confirm &amp; send</button>
+  <button class="s" onclick="show('s_send')">Cancel</button></div>
+ <div id="s_top" class="card hide"><h3>Top up (demo)</h3>
+  <input id="dep" type="number" min="1" placeholder="Amount (KES)">
+  <button class="p" onclick="topup()">Add funds</button></div>
+ <div id="s_chk" class="card hide"><h3>Check a number's balance</h3>
+  <input id="cphone" placeholder="Phone number" inputmode="tel">
+  <input id="cpin" type="password" placeholder="That number's PIN" maxlength="4">
+  <button class="p" onclick="checkOther()">Check</button></div>
+ <div id="s_hist" class="card hide"><h3>Transaction history</h3>
+  <div class="chips"><span class="chip on" data-f="all" onclick="setF('all')">All</span><span class="chip" data-f="sent" onclick="setF('sent')">Sent</span><span class="chip" data-f="recv" onclick="setF('recv')">Received</span><span class="chip" data-f="top" onclick="setF('top')">Top-ups</span><span class="chip" data-f="bills" onclick="setF('bills')">Bills &amp; airtime</span><span class="chip" data-f="loans" onclick="setF('loans')">Overdraft</span></div>
+  <input id="hq" placeholder="Search code, name, number, note" oninput="renderHist()">
+  <div class="row" style="gap:6px"><input id="hf" type="date" onchange="renderHist()"><input id="ht" type="date" onchange="renderHist()"></div>
+  <button class="s" onclick="$('hq').value='';$('hf').value='';$('ht').value='';renderHist()">Clear search and dates</button>
+  <div id="hsum" class="note" style="color:#777;margin:6px 0"></div>
+  <div id="hist"></div></div>
+ <div id="s_rcpt" class="card hide"><h3>Transaction details</h3><div id="rc"></div>
+  <button class="p" onclick="dlReceipt()">Download receipt (PNG)</button><button class="s" onclick="printReceipt()">Print / save as PDF</button>
+  <div class="sub">Share receipt</div>
+  <input id="sh_to" placeholder="Send to number (optional)" inputmode="tel">
+  <button class="p" onclick="shareWA()">Share via WhatsApp</button>
+  <button class="s" onclick="shareSMS()">Share via SMS</button>
+  <button class="s" id="sh_more" onclick="shareNative()">More share options</button>
+  <button class="s" onclick="show('s_hist')">Back to history</button></div>
+
+ <div id="s_req" class="card hide"><h3>Request money</h3>
+  <input id="rq_to" placeholder="Request from (phone)" inputmode="tel"><button class="s" onclick="openPicker('rq_to','s_req')">Choose from contacts</button><input id="rq_amt" type="number" min="1" placeholder="Amount (KES)"><input id="rq_note" placeholder="Note (optional)">
+  <button class="p" onclick="reqSend()">Send request</button>
+  <div class="sub">Requests for you to pay</div><input id="rq_pin" type="password" placeholder="Your PIN (needed to pay)" maxlength="4" inputmode="numeric"><div id="rq_in"></div>
+  <div class="sub">Requests you sent</div><div id="rq_out"></div></div>
+ <div id="s_bill" class="card hide"><h3>Pay bill</h3>
+  <select id="bl_sel"></select><input id="bl_acc" placeholder="Account number"><input id="bl_amt" type="number" min="1" placeholder="Amount (KES)">
+  <input id="bl_pin" type="password" placeholder="PIN" maxlength="4" inputmode="numeric"><button class="p" onclick="payBill()">Pay bill</button>
+  <div class="sub">Recent bill payments</div><div id="bl_recent"></div></div>
+ <div id="s_air" class="card hide"><h3>Buy airtime</h3>
+  <input id="ar_to" placeholder="Phone number" inputmode="tel"><button class="s" onclick="openPicker('ar_to','s_air')">Choose from contacts</button><input id="ar_amt" type="number" min="5" placeholder="Amount (KES)">
+  <div class="chips"><span class="chip" onclick="$('ar_amt').value=20">20</span><span class="chip" onclick="$('ar_amt').value=50">50</span><span class="chip" onclick="$('ar_amt').value=100">100</span><span class="chip" onclick="$('ar_amt').value=250">250</span><span class="chip" onclick="$('ar_amt').value=500">500</span><span class="chip" onclick="$('ar_amt').value=1000">1000</span></div>
+  <input id="ar_pin" type="password" placeholder="PIN" maxlength="4" inputmode="numeric"><button class="p" onclick="buyAirtime()">Buy airtime</button></div>
+ <div id="s_pots" class="card hide"><h3>Savings pots</h3>
+  <input id="pt_name" placeholder="Pot name (e.g. School fees)"><input id="pt_target" type="number" min="1" placeholder="Target amount (KES)">
+  <button class="p" onclick="potNew()">Create pot</button>
+  <div class="sub">Amount and PIN for Add / Withdraw</div><input id="pt_amt" type="number" min="1" placeholder="Amount (KES)"><input id="pt_pin" type="password" placeholder="PIN" maxlength="4" inputmode="numeric">
+  <div id="pt_list"></div></div>
+ <div id="s_loan" class="card hide"><h3>Overdraft and small loans</h3>
+  <div id="ln_info"></div>
+  <label class="note" style="display:flex;gap:8px;align-items:center;margin:8px 0;color:#777"><input id="ln_od" type="checkbox" style="width:auto;margin:0" onchange="setOd()"> Overdraft on: cover shortfalls automatically when I pay or send</label>
+  <input id="ln_amt" type="number" min="1" placeholder="Amount (KES)"><input id="ln_pin" type="password" placeholder="PIN" maxlength="4" inputmode="numeric">
+  <button class="p" onclick="loanBorrow()">Borrow</button><button class="s" onclick="loanRepay()">Repay</button>
+  <div class="note" style="color:#777">One-off 5% access fee plus 0.1% per day on what you owe. Incoming money repays automatically. Demo rates.</div></div>
+ <div id="s_qr" class="card hide"><h3>QR code</h3><div class="qrb">
+  <div class="note" style="color:#777">Show this code to get paid</div>
+  <input id="qr_amt" type="number" min="1" placeholder="Amount (optional)"><button class="p" onclick="genQR()">Generate</button>
+  <canvas id="qr_c"></canvas><div id="qr_txt" class="note" style="color:#777"></div></div>
+  <div class="sub">Pay by scanning</div><button class="s" onclick="scanQR()">Scan with camera</button><video id="qv" class="hide" playsinline muted></video>
+  <input id="qr_in" placeholder="Or paste QR text (patpesa:2547...)"><button class="s" onclick="handleQR($('qr_in').value)">Use QR text</button></div>
+ <div id="s_sched" class="card hide"><h3>Scheduled payments</h3>
+  <input id="sc_to" placeholder="Recipient phone" inputmode="tel"><button class="s" onclick="openPicker('sc_to','s_sched')">Choose from contacts</button><input id="sc_amt" type="number" min="1" placeholder="Amount (KES)"><input id="sc_label" placeholder="Label (e.g. Rent)">
+  <select id="sc_freq"><option value="once">Once</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option></select>
+  <input id="sc_date" type="date"><input id="sc_pin" type="password" placeholder="PIN" maxlength="4" inputmode="numeric">
+  <button class="p" onclick="schedAdd()">Schedule</button><button class="s" onclick="schedRunNow()">Run due payments now</button>
+  <div class="sub">Your schedules</div><div id="sc_list"></div>
+  <div class="note" style="color:#777">Due payments run when you open the app and log in.</div></div>
+ <div id="s_agent" class="card hide"><h3>Agent deposit and withdrawal</h3>
+  <select id="ag_sel"></select><input id="ag_amt" type="number" min="1" placeholder="Amount (KES)"><input id="ag_pin" type="password" placeholder="PIN" maxlength="4" inputmode="numeric">
+  <button class="p" onclick="agentDo('dep')">Deposit cash</button><button class="s" onclick="agentDo('wd')">Withdraw cash</button>
+  <div id="ag_fee" class="note" style="color:#777">Deposits are free. Withdrawal fee: up to 100 free, 101-500 KES 10, 501-1,000 KES 15, 1,001-2,500 KES 25, 2,501-5,000 KES 50, above that KES 100.</div></div>
+ <div class="nav">
+  <b data-t="s_home" onclick="show('s_home')">Home</b>
+  <b data-t="s_send" onclick="show('s_send')">Send</b>
+  <b data-t="s_hist" onclick="show('s_hist')">History</b>
+  <b onclick="logout()">Log out</b>
+ </div>
+</div>
+<script>
+const K="patpesa_db";
+
+const MEM={};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return MEM[k]===undefined?null:MEM[k]}},
+ set(k,v){try{localStorage.setItem(k,v)}catch(e){MEM[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete MEM[k]}}};
+const load=()=>JSON.parse(store.get(K)||'{"users":{},"tx":[]}');
+const save=d=>store.set(K,JSON.stringify(d));
+let me=null;
+const $=i=>document.getElementById(i);
+const norm=p=>{p=(p||"").replace(/\D/g,"");if(p.startsWith("0"))p="254"+p.slice(1);return /^254\d{9}$/.test(p)?p:null};
+const fee=a=>a<=100?0:Math.round(a*1)/100;
+const kes=n=>"KES "+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+function say(t,ok=true){$("msg").innerHTML='<div class="msg '+(ok?'ok':'bad')+'">'+t+'</div>';clearTimeout(window.__st);window.__st=setTimeout(()=>{$("msg").innerHTML=""},5000)}
+function newCode(d){const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";let c;
+ do{const r=crypto.getRandomValues(new Uint8Array(8));c="PP"+[...r].map(x=>A[x%36]).join("")}while(d.tx.some(t=>t.code===c));return c}
+function registerUser(){const d=load(),p=norm($("phone").value),pin=$("pin").value;
+ if(!p||!/^\d{4}$/.test(pin))return say("Enter a valid phone and 4-digit PIN",false);
+ if(d.users[p]&&!d.users[p].ext)return say("Already registered",false);
+ d.users[p]=Object.assign(d.users[p]||{balance:0},{name:$("name").value||p,pin,ext:false});save(d);say("Registered. You can log in now.")}
+function login(){const d=load(),p=norm($("phone").value),u=d.users[p];
+ if(!u||u.pin!==$("pin").value)return say("Wrong phone or PIN",false);
+ enter(p)}
+function enter(p){const u=load().users[p];
+ me=p;$("auth").classList.add("hide");$("app").classList.remove("hide");show("s_home");const sm=runSched();render();bioRefresh();applyQuick();say("Welcome "+u.name+(sm?" | "+sm:""))}
+function logout(){me=null;document.body.classList.remove("quick");$("qbadge").classList.add("hide");$("pin").value="";$("app").classList.add("hide");$("auth").classList.remove("hide")}
+function checkOther(){const d=load(),p=norm($("cphone").value),u=d.users[p];
+ if(!u||u.pin!==$("cpin").value)return say("Wrong phone or PIN",false);
+ say(p+" balance: <b>"+kes(u.balance)+"</b>")}
+let filt="all";
+function setF(f){filt=f;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f===f));renderHist()}
+function contacts(){const d=load(),u=d.users[me];u.contacts=u.contacts||[];return{d,u}}
+let pkT="to",pkB="s_send";
+function openPicker(t,b){pkT=t||"to";pkB=b||"s_send";$("cq").value="";renderContacts();show("s_pick");$("impbtn").classList.toggle("hide",!("contacts" in navigator&&"ContactsManager" in window))}
+function renderContacts(){const {d,u}=contacts(),q=$("cq").value.toLowerCase();
+ const rec=[];d.tx.filter(t=>t.from===me).forEach(t=>{if(!rec.includes(t.to)&&!u.contacts.some(c=>c.phone===t.to))rec.push(t.to)});
+ const items=u.contacts.filter(c=>!q||c.name.toLowerCase().includes(q)||c.phone.includes(q)).map(c=>({name:c.name,phone:c.phone,saved:1}))
+  .concat(rec.slice(0,5).filter(p=>!q||p.includes(q)).map(p=>({name:d.users[p]?d.users[p].name:"+"+p,phone:p,saved:0})));
+ items.sort((a,b)=>b.saved-a.saved||a.name.localeCompare(b.name));
+ $("clist").innerHTML=items.map(c=>'<div class="ct" onclick="pickC(\''+c.phone+'\')"><div class="av">'+(c.name[0]||"?").toUpperCase()+'</div><div>'+c.name+'<small>+'+c.phone+(c.saved?'':' &middot; recent')+'</small></div>'+(c.saved?'<span class="x" onclick="event.stopPropagation();delC(\''+c.phone+'\')">Delete</span>':'')+'</div>').join("")||"<small>No contacts yet. Add one below.</small>"}
+function pickC(p){$(pkT).value="0"+p.slice(3);show(pkB)}
+function addContact(){const p=norm($("cp").value),n=$("cn").value.trim();
+ if(!n||!p)return say("Enter a name and valid phone",false);
+ const {d,u}=contacts();if(u.contacts.some(c=>c.phone===p))return say("Contact already saved",false);
+ u.contacts.push({name:n,phone:p});save(d);$("cn").value="";$("cp").value="";renderContacts();say("Contact saved")}
+function delC(p){const {d,u}=contacts();u.contacts=u.contacts.filter(c=>c.phone!==p);save(d);renderContacts()}
+async function importPhone(){try{const r=await navigator.contacts.select(["name","tel"],{multiple:true});const {d,u}=contacts();let n=0;
+ r.forEach(c=>{const p=norm((c.tel||[])[0]);if(p&&!u.contacts.some(x=>x.phone===p)){u.contacts.push({name:(c.name||[p])[0],phone:p});n++}});
+ save(d);renderContacts();say(n+" contacts imported")}catch(e){say("Import cancelled or unsupported",false)}}
+function simulate(){try{simulate2()}catch(e){say("Simulator error: "+e.message,false)}}
+function simulate2(){const d=load(),now=Date.now(),D=864e5;
+ const U={"254700000001":["Demo User",12500],"254700000002":["Wanjiru Kamau",3200],"254700000003":["Brian Otieno",800],"254700000004":["Amina Hassan",150]};
+ for(const p in U){if(!d.users[p])d.users[p]={name:U[p][0],pin:"1234",balance:U[p][1]}}
+ const me0="254700000001";d.users[me0].contacts=[{name:"Wanjiru Kamau",phone:"254700000002"},{name:"Brian Otieno",phone:"254700000003"}];
+ if(!d.tx.some(t=>t.code==="PPDEMO0001")){
+  const T=[["PPDEMO0001","DEPOSIT",null,me0,15000,0,6],["PPDEMO0002","TRANSFER",me0,"254700000002",2000,20,5],["PPDEMO0003","TRANSFER","254700000003",me0,500,0,3],["PPDEMO0004","TRANSFER",me0,"254700000003",80,0,2],["PPDEMO0005","TRANSFER","254700000004",me0,300,0,1]];
+  T.forEach(t=>d.tx.unshift({code:t[0],kind:t[1],from:t[2],to:t[3],amount:t[4],fee:t[5],ts:new Date(now-t[6]*D).toISOString()}))}
+ const U1=d.users[me0];if(!U1.pots){U1.pots=[{id:"PDEMO1",name:"School fees",target:20000,saved:4500},{id:"PDEMO2",name:"New phone",target:35000,saved:9000}];
+  U1.sched=[{id:"SDEMO1",to:"254700000003",amount:200,freq:"weekly",next:new Date(now+2*D).toISOString(),label:"Weekly to Brian"}];U1.od=true;
+  d.requests=d.requests||[];d.requests.unshift({id:"RQDEMO1",from:"254700000002",to:me0,amount:350,note:"Lunch share",status:"pending",ts:new Date(now-D).toISOString()})}
+ save(d);$("phone").value="0700000001";$("pin").value="1234";login();
+ say("Simulator mode: logged in as Demo User. Other demo numbers: 0700000002, 0700000003, 0700000004 (PIN 1234). Try sending money, contacts and history.")}
+function resetAll(){if(confirm("Delete ALL PatPesa data in this browser?")){store.del(K);logout();say("All data cleared")}}
+function applyTheme(){const dk=store.get("patpesa_theme")==="dark";document.body.classList.toggle("dark",dk);
+ $("tg").innerHTML=dk?"&#9728;&#65039; Light":"&#127769; Dark";document.querySelector('meta[name=theme-color]').content=dk?"#17400f":"#43b02a"}
+function toggleDark(){store.set("patpesa_theme",document.body.classList.contains("dark")?"light":"dark");applyTheme()}
+applyTheme();
+let hidden=false;function tog(){hidden=!hidden;render()}
+
+const D1=864e5,rnd2=x=>Math.round(x*100)/100;
+const isPh=p=>/^254\d{9}$/.test(p||"");
+const nmOf=(d,p)=>isPh(p)?(d.users[p]?d.users[p].name:"+"+p):(p||"Top up");
+const btn=(fn,id,label,cls)=>'<button class="mini '+(cls||"")+'" onclick="'+fn+'(\''+id+'\')">'+label+'</button>';
+const kv=(k,v)=>'<div class="tx" style="cursor:default"><span>'+k+'</span><b>'+v+'</b></div>';
+const pinOk=id=>{const u=load().users[me];return !!u.quick||u.pin===$(id).value};
+function ensureUser(d,p){if(!d.users[p]&&d.users[me]&&d.users[me].quick)d.users[p]={name:"+"+p,pin:null,balance:0,ext:true}}
+const REND={s_req:()=>renderReq(),s_bill:()=>renderBill(),s_pots:()=>renderPots(),s_loan:()=>renderLoan(),s_qr:()=>renderQR(),s_sched:()=>renderSched(),s_agent:()=>{},s_air:()=>{if(!$("ar_to").value)$("ar_to").value="0"+me.slice(3)}};
+
+function show(id){stopScan();[...$("app").children].forEach(e=>{if(e.id&&e.id.indexOf("s_")===0)e.classList.add("hide")});$(id).classList.remove("hide");
+ document.querySelectorAll(".nav b").forEach(b=>b.classList.toggle("on",b.dataset.t===id));if(REND[id]&&me)REND[id]();window.scrollTo(0,0)}
+
+function tot(d,p){let s=0;d.tx.forEach(t=>{if((t.from===p||t.to===p)&&t.kind!=="OVERDRAFT"&&t.kind!=="LOAN_REPAY")s+=t.amount});return s}
+function odLimit(d,p){return Math.max(500,Math.floor(Math.min(20000,1000+0.1*tot(d,p))/10)*10)}
+function accrue(u){if(!u.loan||!(u.loan.owed>0))return;const days=Math.floor((Date.now()-u.loan.last)/D1);if(days>0){u.loan.owed=rnd2(u.loan.owed*Math.pow(1.001,days));u.loan.last+=days*D1}}
+function odAvail(d,p){const u=d.users[p];accrue(u);return Math.max(0,odLimit(d,p)-((u.loan&&u.loan.owed)||0))}
+function canPay(d,p,total,noOd){const u=d.users[p];return u.balance+(u.od&&!noOd?odAvail(d,p)/1.05:0)>=total-1e-9}
+function borrow(d,p,s){const u=d.users[p];u.loan=u.loan||{owed:0,last:Date.now()};if(!(u.loan.owed>0))u.loan.last=Date.now();
+ u.loan.owed=rnd2(u.loan.owed+s*1.05);u.balance=rnd2(u.balance+s);
+ d.tx.unshift({code:newCode(d),kind:"OVERDRAFT",from:"PatLoan",to:p,amount:s,fee:rnd2(s*0.05),ts:new Date().toISOString()})}
+function takeFunds(d,p,total){const u=d.users[p];if(u.balance<total)borrow(d,p,rnd2(total-u.balance));u.balance=rnd2(u.balance-total)}
+function giveFunds(d,p,a){const u=d.users[p];u.balance=rnd2(u.balance+a);
+ if(u.loan&&u.loan.owed>0){accrue(u);const pay=rnd2(Math.min(u.loan.owed,a,u.balance));if(pay>0){u.loan.owed=rnd2(u.loan.owed-pay);u.balance=rnd2(u.balance-pay);
+  d.tx.unshift({code:newCode(d),kind:"LOAN_REPAY",from:p,to:"PatLoan",amount:pay,fee:0,note:"Auto-repay",ts:new Date().toISOString()})}}}
+function spend(d,p,amt,f,kind,to,note,noOd){if(!canPay(d,p,amt+f,noOd))return null;takeFunds(d,p,amt+f);const c=newCode(d);
+ d.tx.unshift({code:c,kind,from:p,to,amount:amt,fee:f,note:note||"",ts:new Date().toISOString()});return c}
+function income(d,p,amt,kind,from,note){const c=newCode(d);d.tx.unshift({code:c,kind,from,to:p,amount:amt,fee:0,note:note||"",ts:new Date().toISOString()});giveFunds(d,p,amt);return c}
+
+function topup(){const d=load(),a=parseFloat($("dep").value);if(!(a>0))return say("Invalid amount",false);
+ const c=income(d,me,a,"DEPOSIT",null,"");save(d);render();say("Topped up. Code: <b>"+c+"</b>")}
+function preview(){const d=load(),to=norm($("to").value),a=parseFloat($("amt").value);
+ if(!to||!(a>0))return say("Invalid recipient or amount",false);
+ if(to===me)return say("Cannot send to yourself",false);
+ ensureUser(d,to);if(!d.users[to])return say("Recipient not registered",false);
+ if(d.users[me].quick){save(d);return send()}
+ const f=fee(a),bal=d.users[me].balance;
+ if(!canPay(d,me,a+f))return say("Insufficient balance (fee "+kes(f)+"). Turn on Overdraft to cover shortfalls.",false);
+ $("pv_to").textContent="+"+to;$("pv_name").textContent=d.users[to].name;$("pv_amt").textContent=kes(a);
+ $("pv_fee").textContent=kes(f);$("pv_tot").textContent=kes(a+f);
+ $("pv_after").textContent=bal>=a+f?kes(bal-a-f):"KES 0.00 (overdraft covers "+kes(a+f-bal)+")";
+ $("pv_pin").value="";$("msg").innerHTML="";show("s_prev")}
+function send(){const d=load(),to=norm($("to").value),a=parseFloat($("amt").value);
+ if(!to||!(a>0))return say("Invalid recipient or amount",false);
+ if(to===me)return say("Cannot send to yourself",false);
+ ensureUser(d,to);if(!d.users[to])return say("Recipient not registered",false);
+ if(!d.users[me].quick&&d.users[me].pin!==$("pv_pin").value)return say("Wrong PIN",false);
+ const f=fee(a),c=spend(d,me,a,f,"TRANSFER",to);if(!c)return say("Insufficient balance (fee "+kes(f)+")",false);
+ giveFunds(d,to,a);save(d);render();$("to").value="";$("amt").value="";show("s_home");
+ say("Sent "+kes(a)+" to "+to+". Fee "+kes(f)+". Code: <b>"+c+"</b>")}
+
+function row(d,t){const out=t.from===me;return '<div class="tx" onclick="receipt(\''+t.code+'\')"><div>'+t.code+' &middot; '+t.kind.replace("_"," ")+'<small>'+(out?'To ':'From ')+nmOf(d,out?t.to:t.from)+' &middot; '+new Date(t.ts).toLocaleString()+'</small></div><div class="'+(out?'out':'in')+'">'+(out?'-':'+')+kes(t.amount)+'</div></div>'}
+function renderHist(){const d=load();let l=d.tx.filter(t=>t.from===me||t.to===me);
+ if(filt==="sent")l=l.filter(t=>t.from===me);else if(filt==="recv")l=l.filter(t=>t.to===me&&t.from);
+ else if(filt==="top")l=l.filter(t=>t.kind==="DEPOSIT"||t.kind==="AGENT_DEPOSIT");
+ else if(filt==="bills")l=l.filter(t=>t.kind==="PAYBILL"||t.kind==="AIRTIME");
+ else if(filt==="loans")l=l.filter(t=>t.kind==="OVERDRAFT"||t.kind==="LOAN_REPAY");
+ const q=($("hq").value||"").trim().toLowerCase(),f=$("hf").value,to=$("ht").value;
+ if(q)l=l.filter(t=>[t.code,t.kind,t.note,t.from,t.to,nmOf(d,t.from),nmOf(d,t.to),t.amount].join(" ").toLowerCase().indexOf(q)>-1);
+ if(f){const s=new Date(f+"T00:00:00");l=l.filter(t=>new Date(t.ts)>=s)}
+ if(to){const e=new Date(to+"T23:59:59.999");l=l.filter(t=>new Date(t.ts)<=e)}
+ let o=0,i=0;l.forEach(t=>{if(t.from===me)o+=t.amount+t.fee;else i+=t.amount});
+ $("hsum").textContent=l.length+" transactions | In "+kes(i)+" | Out "+kes(o);
+ $("hist").innerHTML=l.map(t=>row(d,t)).join("")||"<small>No transactions found</small>"}
+let curRcpt=null;
+function receipt(c){const d=load(),t=d.tx.find(x=>x.code===c);curRcpt=c;
+ const r=[["Code",t.code],["Type",t.kind.replace("_"," ")],["Date",new Date(t.ts).toLocaleString()],["From",t.from?nmOf(d,t.from)+(isPh(t.from)?" (+"+t.from+")":""):"-"],["To",nmOf(d,t.to)+(isPh(t.to)?" (+"+t.to+")":"")]];
+ if(t.note)r.push(["Note",t.note]);r.push(["Amount",kes(t.amount)],["Fee",kes(t.fee)],["Total",kes(t.amount+t.fee)]);
+ $("rc").innerHTML=r.map(x=>kv(x[0],x[1])).join("");show("s_rcpt")}
+function render(){const d=load(),u=d.users[me];accrue(u);
+ $("who").textContent=u.name;$("ph").textContent="+"+me;$("bal").textContent=hidden?"KES ••••":kes(u.balance);
+ $("recent").innerHTML=d.tx.filter(t=>t.from===me||t.to===me).slice(0,4).map(t=>row(d,t)).join("")||"<small>No transactions yet</small>";renderHist()}
+
+/* Request money */
+function reqSend(){const d=load(),to=norm($("rq_to").value),a=parseFloat($("rq_amt").value);
+ if(!to||!(a>0))return say("Enter a valid number and amount",false);if(to===me)return say("You can't request from yourself",false);ensureUser(d,to);if(!d.users[to])return say("That number is not registered",false);
+ d.requests=d.requests||[];d.requests.unshift({id:"RQ"+Date.now().toString(36).toUpperCase(),from:me,to,amount:a,note:$("rq_note").value.trim(),status:"pending",ts:new Date().toISOString()});
+ save(d);$("rq_to").value="";$("rq_amt").value="";$("rq_note").value="";renderReq();say("Request of "+kes(a)+" sent to +"+to)}
+function renderReq(){const d=load(),R=d.requests||[];
+ $("rq_in").innerHTML=R.filter(r=>r.to===me&&r.status==="pending").map(r=>'<div class="tx" style="cursor:default"><div><b>'+nmOf(d,r.from)+'</b> asks '+kes(r.amount)+'<small>'+(r.note||"No note")+' &middot; '+new Date(r.ts).toLocaleDateString()+'</small></div><div>'+btn("reqPay",r.id,"Pay")+btn("reqNo",r.id,"Decline","no")+'</div></div>').join("")||"<small>No pending requests</small>";
+ $("rq_out").innerHTML=R.filter(r=>r.from===me).slice(0,10).map(r=>'<div class="tx" style="cursor:default"><div>To '+nmOf(d,r.to)+' &middot; '+kes(r.amount)+'<small>'+(r.note||"")+'</small></div><div><span class="badge '+r.status+'">'+r.status+'</span>'+(r.status==="pending"?btn("reqCancel",r.id,"Cancel","no"):"")+'</div></div>').join("")||"<small>No requests sent</small>"}
+function reqFind(d,id){return (d.requests||[]).find(x=>x.id===id&&x.status==="pending")}
+function reqPay(id){const d=load(),r=reqFind(d,id);if(!r)return;if(!d.users[me].quick&&d.users[me].pin!==$("rq_pin").value)return say("Enter your PIN in the PIN box first",false);
+ const c=spend(d,me,r.amount,fee(r.amount),"TRANSFER",r.from,"Request: "+(r.note||"payment"));if(!c)return say("Insufficient balance",false);
+ giveFunds(d,r.from,r.amount);r.status="paid";r.code=c;save(d);render();renderReq();$("rq_pin").value="";say("Paid "+kes(r.amount)+". Code: <b>"+c+"</b>")}
+function reqNo(id){const d=load(),r=reqFind(d,id);if(!r)return;r.status="declined";save(d);renderReq();say("Request declined")}
+function reqCancel(id){const d=load(),r=reqFind(d,id);if(!r)return;r.status="cancelled";save(d);renderReq();say("Request cancelled")}
+
+/* Bills and airtime */
+const BILLS=[["Electricity","500001"],["Water","500002"],["TV subscription","500003"],["Internet","500004"],["School fees","500005"],["Rent","500006"]];
+function fillBills(){$("bl_sel").innerHTML=BILLS.map((b,i)=>'<option value="'+i+'">'+b[0]+' ('+b[1]+')</option>').join("")}
+function payBill(){const d=load(),b=BILLS[$("bl_sel").value],acc=$("bl_acc").value.trim(),a=parseFloat($("bl_amt").value);
+ if(!acc||!(a>0))return say("Enter account number and amount",false);if(!pinOk("bl_pin"))return say("Wrong PIN",false);
+ const c=spend(d,me,a,0,"PAYBILL",b[0]+" ("+b[1]+")","Account: "+acc);if(!c)return say("Insufficient balance",false);
+ save(d);render();renderBill();$("bl_pin").value="";$("bl_amt").value="";say("Paid "+kes(a)+" to "+b[0]+". Code: <b>"+c+"</b>")}
+function renderBill(){const d=load();$("bl_recent").innerHTML=d.tx.filter(t=>t.from===me&&t.kind==="PAYBILL").slice(0,5).map(t=>row(d,t)).join("")||"<small>No bill payments yet</small>"}
+function buyAirtime(){const d=load(),p=norm($("ar_to").value),a=parseFloat($("ar_amt").value);
+ if(!p||!(a>=5))return say("Enter a valid number and amount (min KES 5)",false);if(!pinOk("ar_pin"))return say("Wrong PIN",false);
+ const c=spend(d,me,a,0,"AIRTIME","Airtime +"+p,"Airtime top-up");if(!c)return say("Insufficient balance",false);
+ save(d);render();$("ar_pin").value="";say("Airtime of "+kes(a)+" sent to +"+p+". Code: <b>"+c+"</b>")}
+
+/* Savings pots */
+function potNew(){const d=load(),u=d.users[me],n=$("pt_name").value.trim(),t=parseFloat($("pt_target").value);
+ if(!n||!(t>0))return say("Enter a pot name and target",false);u.pots=u.pots||[];u.pots.push({id:"P"+Date.now().toString(36),name:n,target:t,saved:0});
+ save(d);$("pt_name").value="";$("pt_target").value="";renderPots();say("Pot created")}
+function renderPots(){const u=load().users[me],P=u.pots||[];
+ $("pt_list").innerHTML=P.map(p=>{const pc=Math.min(100,Math.round(p.saved/p.target*100));return '<div class="pot"><div class="row"><b>'+p.name+'</b><span>'+pc+'%</span></div><div class="prog"><i style="width:'+pc+'%"></i></div><small>'+kes(p.saved)+' of '+kes(p.target)+'</small><div>'+btn("potAdd",p.id,"Add")+btn("potOut",p.id,"Withdraw","no")+btn("potDel",p.id,"Delete","no")+'</div></div>'}).join("")||"<small>No savings pots yet</small>"}
+function potAct(id,mode){const d=load(),u=d.users[me],p=(u.pots||[]).find(x=>x.id===id);if(!p)return;const a=parseFloat($("pt_amt").value);
+ if(!(a>0))return say("Enter an amount first",false);if(!pinOk("pt_pin"))return say("Wrong PIN",false);
+ if(mode==="in"){const c=spend(d,me,a,0,"SAVINGS","Savings: "+p.name,"",true);if(!c)return say("Insufficient wallet balance",false);p.saved=rnd2(p.saved+a);say("Saved "+kes(a)+" in "+p.name+". Code: <b>"+c+"</b>")}
+ else{if(a>p.saved)return say("Pot only holds "+kes(p.saved),false);p.saved=rnd2(p.saved-a);const c=income(d,me,a,"SAVINGS_OUT","Savings: "+p.name,"");say("Withdrew "+kes(a)+" from "+p.name+". Code: <b>"+c+"</b>")}
+ save(d);render();renderPots();$("pt_amt").value="";$("pt_pin").value=""}
+function potAdd(id){potAct(id,"in")}function potOut(id){potAct(id,"out")}
+function potDel(id){const d=load(),u=d.users[me],p=(u.pots||[]).find(x=>x.id===id);if(!p)return;if(!pinOk("pt_pin"))return say("Enter your PIN to delete a pot",false);
+ if(p.saved>0)income(d,me,p.saved,"SAVINGS_OUT","Savings: "+p.name,"Pot closed");u.pots=u.pots.filter(x=>x.id!==id);save(d);render();renderPots();$("pt_pin").value="";say("Pot deleted and funds returned")}
+
+/* Overdraft and loans */
+function renderLoan(){const d=load(),u=d.users[me];accrue(u);const lim=odLimit(d,me),owed=(u.loan&&u.loan.owed)||0,av=Math.max(0,lim-owed);
+ $("ln_info").innerHTML=kv("Your limit",kes(lim))+kv("Amount owed",kes(owed))+kv("Available to borrow",kes(av/1.05))+kv("Wallet balance",kes(u.balance));$("ln_od").checked=!!u.od}
+function setOd(){const d=load();d.users[me].od=$("ln_od").checked;save(d);say("Overdraft "+(d.users[me].od?"on":"off"))}
+function loanBorrow(){const d=load(),a=parseFloat($("ln_amt").value);if(!(a>0))return say("Enter an amount",false);if(!pinOk("ln_pin"))return say("Wrong PIN",false);
+ const max=Math.floor(odAvail(d,me)/1.05*100)/100;if(a>max)return say("You can borrow up to "+kes(max),false);
+ borrow(d,me,a);save(d);render();renderLoan();$("ln_pin").value="";$("ln_amt").value="";say("Borrowed "+kes(a)+". You owe "+kes(d.users[me].loan.owed)+" including the 5% fee")}
+function loanRepay(){const d=load(),u=d.users[me],a=parseFloat($("ln_amt").value);accrue(u);const owed=(u.loan&&u.loan.owed)||0;
+ if(!(a>0))return say("Enter an amount",false);if(!pinOk("ln_pin"))return say("Wrong PIN",false);if(owed<=0)return say("You owe nothing",false);
+ if(a>owed+0.001)return say("You only owe "+kes(owed),false);if(a>u.balance)return say("Not enough wallet balance",false);
+ u.balance=rnd2(u.balance-a);u.loan.owed=rnd2(owed-a);const c=newCode(d);d.tx.unshift({code:c,kind:"LOAN_REPAY",from:me,to:"PatLoan",amount:a,fee:0,note:"Manual repayment",ts:new Date().toISOString()});
+ save(d);render();renderLoan();$("ln_pin").value="";$("ln_amt").value="";say("Repaid "+kes(a)+". Code: <b>"+c+"</b>")}
+
+/* QR codes */
+function qrMatrix(text){const data=[...new TextEncoder().encode(text)];
+ const ECC=[7,10,15,20,26,18,20,24,30,18],NB=[1,1,1,1,1,2,2,2,2,4];
+ const rawMods=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+ const capOf=v=>Math.floor(rawMods(v)/8)-ECC[v-1]*NB[v-1];
+ let ver=1;for(;ver<=10;ver++){if(Math.ceil((4+(ver<10?8:16)+8*data.length)/8)<=capOf(ver))break}
+ if(ver>10)throw new Error("Text too long");
+ const size=ver*4+17,cap=capOf(ver),bits=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+ put(4,4);put(data.length,ver<10?8:16);data.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+ for(let pad=0xEC;bits.length<cap*8;pad^=0xEC^0x11)put(pad,8);
+ const cw=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b*2+bits[i+j];cw.push(b)}
+ const nb=NB[ver-1],el=ECC[ver-1],raw=Math.floor(rawMods(ver)/8),ns=nb-raw%nb,sl=Math.floor(raw/nb);
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+ const div=new Array(el).fill(0);div[el-1]=1;let root=1;
+ for(let i=0;i<el;i++){for(let j=0;j<el;j++){div[j]=mul(div[j],root);if(j+1<el)div[j]^=div[j+1]}root=mul(root,2)}
+ const blocks=[];let k=0;
+ for(let i=0;i<nb;i++){const len=sl-el+(i<ns?0:1),dat=cw.slice(k,k+len);k+=len;const rem=new Array(el).fill(0);
+  dat.forEach(b=>{const f=b^rem.shift();rem.push(0);div.forEach((c,x)=>{rem[x]^=mul(c,f)})});if(i<ns)dat.push(0);blocks.push(dat.concat(rem))}
+ const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+ const M=Array.from({length:size},()=>new Array(size).fill(false)),F=Array.from({length:size},()=>new Array(size).fill(false));
+ const set=(x,y,c)=>{M[y][x]=c;F[y][x]=true};
+ for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ [[3,3],[size-4,3],[3,size-4]].forEach(([cx,cy])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size){const q=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,q!==2&&q!==4)}}});
+ const ap=[];if(ver>1){const na=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(na*2-2))*2;ap.push(6);for(let p=size-7;ap.length<na;p-=step)ap.splice(1,0,p)}
+ const n=ap.length;for(let i=0;i<n;i++)for(let j=0;j<n;j++){if((i===0&&j===0)||(i===0&&j===n-1)||(i===n-1&&j===0))continue;
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+ const fmt=()=>{const dd=8;let r=dd;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((dd<<10)|r)^0x5412,g=i=>((b>>>i)&1)===1;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true)};
+ fmt();
+ if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const c=((b>>>i)&1)===1,a=size-11+i%3,bb=Math.floor(i/3);set(a,bb,c);set(bb,a,c)}}
+ let idx=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+  if(!F[y][x]&&idx<all.length*8){M[y][x]=((all[idx>>>3]>>>(7-(idx&7)))&1)===1;idx++}}}
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&(x+y)%2===0)M[y][x]=!M[y][x];
+ return M}
+function drawQR(text){const M=qrMatrix(text),s=6,q=4,n=M.length,c=$("qr_c");c.width=c.height=(n+2*q)*s;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])g.fillRect((x+q)*s,(y+q)*s,s,s);$("qr_txt").textContent=text}
+function genQR(){const a=parseFloat($("qr_amt").value);drawQR("patpesa:"+me+(a>0?"?amt="+a:""))}
+function renderQR(){genQR()}
+async function scanQR(){if(!("BarcodeDetector" in window)||!navigator.mediaDevices)return say("Camera scanning is not supported in this browser. Paste the QR text instead.",false);
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}),v=$("qv");v.srcObject=st;v.classList.remove("hide");await v.play();
+  const bd=new BarcodeDetector({formats:["qr_code"]});const tick=async()=>{if(!v.srcObject)return;try{const r=await bd.detect(v);if(r.length){const t=r[0].rawValue;stopScan();handleQR(t);return}}catch(e){}requestAnimationFrame(tick)};tick()}
+ catch(e){say("Camera unavailable: "+e.message,false)}}
+function stopScan(){const v=$("qv");if(v&&v.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null}if(v)v.classList.add("hide")}
+function handleQR(t){const m=/^patpesa:(254\d{9})(?:\?amt=([\d.]+))?$/.exec((t||"").trim());if(!m)return say("Not a PatPesa QR code",false);
+ $("to").value="0"+m[1].slice(3);$("amt").value=m[2]||"";show("s_send");say("QR read. Recipient filled in"+(m[2]?" with the amount":"")+". Tap Continue.")}
+
+/* Scheduled payments */
+function advance(iso,fq){const x=new Date(iso);if(fq==="daily")x.setDate(x.getDate()+1);else if(fq==="weekly")x.setDate(x.getDate()+7);else x.setMonth(x.getMonth()+1);return x.toISOString()}
+function schedAdd(){const d=load(),u=d.users[me],to=norm($("sc_to").value),a=parseFloat($("sc_amt").value),dt=$("sc_date").value;
+ if(!to||!(a>0)||!dt)return say("Enter recipient, amount and first date",false);ensureUser(d,to);if(to===me||!d.users[to])return say("Recipient must be another registered number",false);if(new Date(dt+"T00:00:00")<new Date(new Date().setHours(0,0,0,0)))return say("Pick today or a future date",false);if(!pinOk("sc_pin"))return say("Wrong PIN",false);
+ u.sched=u.sched||[];u.sched.push({id:"S"+Date.now().toString(36),to,amount:a,freq:$("sc_freq").value,next:new Date(dt+"T08:00:00").toISOString(),label:$("sc_label").value.trim()||"Scheduled payment"});
+ save(d);$("sc_pin").value="";renderSched();say("Payment scheduled")}
+function renderSched(){const d=load(),S=d.users[me].sched||[];if(!$("sc_date").value){const t=new Date(Date.now()+D1);$("sc_date").value=t.toISOString().slice(0,10)}
+ $("sc_list").innerHTML=S.map(s=>'<div class="tx" style="cursor:default"><div><b>'+s.label+'</b><small>'+kes(s.amount)+' to '+nmOf(d,s.to)+' &middot; '+s.freq+'<br>Next: '+new Date(s.next).toLocaleDateString()+(s.last?' &middot; '+s.last:'')+'</small></div><div>'+btn("schedDel",s.id,"Delete","no")+'</div></div>').join("")||"<small>No scheduled payments</small>"}
+function schedDel(id){const d=load(),u=d.users[me];u.sched=(u.sched||[]).filter(s=>s.id!==id);save(d);renderSched()}
+function runSched(){const d=load(),u=d.users[me];let ran=0,fail=0;
+ (u.sched||[]).forEach(s=>{let n=0;while(!s.done&&n<24&&new Date(s.next)<=new Date()){n++;const a=s.amount,c=d.users[s.to]?spend(d,me,a,fee(a),"SCHEDULED",s.to,"Scheduled: "+s.label):null;
+  if(c){giveFunds(d,s.to,a);ran++;s.last="Paid"}else{fail++;s.last="Failed: insufficient funds"}if(s.freq==="once")s.done=true;else s.next=advance(s.next,s.freq)}});
+ u.sched=(u.sched||[]).filter(s=>!s.done);if(ran||fail)save(d);return (ran||fail)?(ran+" scheduled payment(s) ran"+(fail?", "+fail+" failed":"")):""}
+function schedRunNow(){const m=runSched();render();renderSched();say(m||"No payments are due yet")}
+
+/* Agents */
+const AGENTS=[["Mama Mboga Agent","100234"],["Kamau Shop","100567"],["Jamii Agency","100890"]];
+function fillAgents(){$("ag_sel").innerHTML=AGENTS.map((a,i)=>'<option value="'+i+'">'+a[0]+' (Agent '+a[1]+')</option>').join("")}
+function wfee(a){return a<=100?0:a<=500?10:a<=1000?15:a<=2500?25:a<=5000?50:100}
+function agentDo(mode){const d=load(),ag=AGENTS[$("ag_sel").value],a=parseFloat($("ag_amt").value);
+ if(!(a>0))return say("Enter an amount",false);if(!pinOk("ag_pin"))return say("Wrong PIN",false);const who="Agent "+ag[0]+" ("+ag[1]+")";let c;
+ if(mode==="dep"){c=income(d,me,a,"AGENT_DEPOSIT",who,"Cash deposit");say("Deposited "+kes(a)+" at "+ag[0]+". Code: <b>"+c+"</b>")}
+ else{const f=wfee(a);c=spend(d,me,a,f,"AGENT_WITHDRAW",who,"Cash withdrawal",true);if(!c)return say("Insufficient balance (fee "+kes(f)+")",false);say("Withdraw "+kes(a)+" from "+ag[0]+". Fee "+kes(f)+". Give the agent code <b>"+c+"</b>")}
+ save(d);render();$("ag_amt").value="";$("ag_pin").value=""}
+
+function rcptRows(d,t){const r=[["Transaction code",t.code],["Type",t.kind.replace("_"," ")],["Date",new Date(t.ts).toLocaleString()],["From",t.from?nmOf(d,t.from)+(isPh(t.from)?" (+"+t.from+")":""):"-"],["To",nmOf(d,t.to)+(isPh(t.to)?" (+"+t.to+")":"")]];
+ if(t.note)r.push(["Note",t.note]);r.push(["Amount",kes(t.amount)],["Fee",kes(t.fee)],["Total",kes(t.amount+t.fee)]);return r}
+function dlReceipt(){const d=load(),t=d.tx.find(x=>x.code===curRcpt);if(!t)return say("Open a receipt first",false);
+ const rows=rcptRows(d,t),W=600,H=170+rows.length*46+90,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
+ g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#43b02a";g.fillRect(0,0,W,110);g.fillStyle="#fff";g.font="bold 38px sans-serif";g.fillText("PatPesa",30,55);g.font="20px sans-serif";g.fillText("Transaction receipt (demo)",30,88);
+ let y=160;rows.forEach((r,i)=>{if(i%2===0){g.fillStyle="#f3f6f3";g.fillRect(0,y-30,W,46)}g.fillStyle="#666";g.font="18px sans-serif";g.textAlign="left";g.fillText(r[0],30,y);
+  g.fillStyle="#111";g.font="bold 19px sans-serif";g.textAlign="right";let v=String(r[1]);while(g.measureText(v).width>370&&v.length>4)v=v.slice(0,-2);if(v!==String(r[1]))v+="...";g.fillText(v,W-30,y);y+=46});
+ g.textAlign="center";g.fillStyle="#888";g.font="15px sans-serif";g.fillText("Generated by PatPesa demo wallet. Not a real M-Pesa receipt.",W/2,H-30);
+ c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="PatPesa-receipt-"+t.code+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);say("Receipt downloaded")})}
+function printReceipt(){const d=load(),t=d.tx.find(x=>x.code===curRcpt);if(!t)return;
+ const w=window.open("","_blank");if(!w)return say("Pop-up blocked. Use Download (PNG) instead.",false);
+ w.document.write('<title>Receipt '+t.code+'</title><body style="font-family:sans-serif;max-width:480px;margin:20px auto"><h2 style="color:#2e7d1e">PatPesa receipt (demo)</h2><table style="width:100%;border-collapse:collapse">'+rcptRows(d,t).map(r=>'<tr><td style="padding:8px;border-bottom:1px solid #ddd;color:#555">'+r[0]+'</td><td style="padding:8px;border-bottom:1px solid #ddd;text-align:right"><b>'+r[1]+'</b></td></tr>').join("")+'</table><p style="color:#888;font-size:12px">Not a real M-Pesa receipt.</p>');
+ w.document.close();w.focus();setTimeout(()=>w.print(),300)}
+
+function rcptText(){const d=load(),t=d.tx.find(x=>x.code===curRcpt);if(!t)return"";
+ return "PatPesa receipt (demo)\n"+rcptRows(d,t).map(r=>r[0]+": "+r[1]).join("\n")+"\nNot a real M-Pesa receipt."}
+function shareTo(){const p=norm($("sh_to").value);return p}
+function shareWA(){const t=rcptText();if(!t)return say("Open a receipt first",false);const p=shareTo();
+ const w=window.open("https://wa.me/"+(p||"")+"?text="+encodeURIComponent(t),"_blank");if(!w)say("Pop-up blocked. Allow pop-ups and try again.",false)}
+function shareSMS(){const t=rcptText();if(!t)return say("Open a receipt first",false);const p=shareTo();
+ location.href="sms:"+(p?"+"+p:"")+"?&body="+encodeURIComponent(t)}
+async function shareNative(){const t=rcptText();if(!t)return say("Open a receipt first",false);
+ if(!navigator.share)return say("Not supported here. Use WhatsApp or SMS above.",false);
+ try{await navigator.share({title:"PatPesa receipt",text:t})}catch(e){}}
+
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function bioOk(){try{return !!(window.PublicKeyCredential&&window.isSecureContext&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){return false}}
+function bioReason(){return !window.PublicKeyCredential?"This browser does not support biometric login.":!window.isSecureContext?"Biometric login needs a secure page (https:// or localhost). It does not work when the file is opened directly.":"No fingerprint or face unlock is set up on this device."}
+async function bioToggle(){const d=load(),u=d.users[me];
+ if(u.bio){u.bio=null;save(d);bioRefresh();return say("Biometric login turned off")}
+ if(!(await bioOk()))return say(bioReason(),false);
+ try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"PatPesa"},
+  user:{id:new TextEncoder().encode(me),name:"+"+me,displayName:u.name},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+  authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"discouraged"},timeout:60000}});
+  u.bio=b64(c.rawId);save(d);bioRefresh();say("Biometric login enabled. Sending money still asks for your PIN.")}
+ catch(e){say("Could not enable biometrics: "+(e.name==="NotAllowedError"?"cancelled or not verified":e.message),false)}}
+async function bioLogin(){const p=norm($("phone").value);if(!p)return say("Enter your phone number first",false);
+ const d=load(),u=d.users[p];if(!u)return say("Number not registered",false);if(!u.bio)return say("Biometric login is not enabled for this number. Log in with your PIN and turn it on.",false);
+ if(!(await bioOk()))return say(bioReason(),false);
+ try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:unb64(u.bio)}],userVerification:"required",timeout:60000}});enter(p)}
+ catch(e){say("Biometric check failed: "+(e.name==="NotAllowedError"?"cancelled or not recognised":e.message),false)}}
+function bioRefresh(){const u=me&&load().users[me];if($("bio_set"))$("bio_set").innerHTML=u&&u.bio?"Turn off fingerprint / face login":"Enable fingerprint / face login"}
+
+function applyQuick(){const u=me&&load().users[me],q=!!(u&&u.quick);document.body.classList.toggle("quick",q);if($("qbadge"))$("qbadge").classList.toggle("hide",!q);
+ if($("qk_set"))$("qk_set").innerHTML=q?"Quick mode is ON (tap to turn off)":"Turn on Quick mode: no PIN, no confirmation"}
+function quickToggle(){const d=load(),u=d.users[me];u.quick=!u.quick;save(d);applyQuick();
+ say(u.quick?"Quick mode on. Sends go through instantly with no PIN or confirmation, and you can send to any number.":"Quick mode off. PINs and confirmations are back.")}
+
+fillBills();fillAgents();
+</script></div></body></html>
