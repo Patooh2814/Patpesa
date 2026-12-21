@@ -118,9 +118,9 @@ def rate_limit(key, limit, window=60):
         l.append(now); HITS[key] = l
 
 # ---------- M-Pesa (Daraja) ----------
-def http_json(req):
+def http_json(req, timeout=30):
     try:
-        with urllib.request.urlopen(req, timeout=30) as r: return json.loads(r.read())
+        with urllib.request.urlopen(req, timeout=timeout) as r: return json.loads(r.read())
     except urllib.error.HTTPError as e:
         try: return json.loads(e.read())
         except Exception: return {"errorMessage": f"HTTP {e.code}"}
@@ -598,13 +598,14 @@ def send_b2c(orig_id, msisdn, amount):
             "PartyA": B2C_SHORTCODE, "PartyB": msisdn, "Remarks": "PatPesa withdrawal", "Occassion": "PatPesa",
             "QueueTimeOutURL": f"{PUBLIC_URL}/hooks/b2c/{CALLBACK_SECRET}/timeout", "ResultURL": f"{PUBLIC_URL}/hooks/b2c/{CALLBACK_SECRET}/result"}
     try:
-        j = http_json(urllib.request.Request(BASE + B2C_PATH, data=json.dumps(body).encode(), headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"}))
-    except Exception: raise Ambiguous()
+        j = http_json(urllib.request.Request(BASE + B2C_PATH, data=json.dumps(body).encode(), headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"}), timeout=60)
+    except Exception as e:
+        print("B2C NETWORK ERROR", orig_id, repr(e)); raise Ambiguous()
     print("B2C RESPONSE", orig_id, json.dumps({k: j.get(k) for k in ("ResponseCode", "ResponseDescription", "errorCode", "errorMessage")}))
     if str(j.get("ResponseCode")) == "0": return j.get("ConversationID")
     msg = j.get("errorMessage") or j.get("ResponseDescription") or ""
     if j.get("ResponseCode") is not None or (j.get("errorCode") and not re.match(r"HTTP 5", msg)): raise ApiError(400, "M-Pesa rejected the withdrawal: " + (msg or "unknown reason"))
-    raise Ambiguous()
+    print("B2C UNCLEAR", orig_id, msg); raise Ambiguous()
 
 def settle_b2c(orig_id, result_code, receipt=None, desc=None, conv_id=None):
     """Idempotent. Success records the payout; failure refunds the held money. Timeout never refunds."""
