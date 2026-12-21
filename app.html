@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#43b02a"><title>PatPesa</title>
+<style>
+:root{--g:#43b02a;--d:#2e7d1e}*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Roboto,sans-serif;background:#f2f4f2;margin:0;color:#222}
+.w{max-width:440px;margin:auto;min-height:100vh;padding-bottom:70px}
+.top{background:linear-gradient(160deg,var(--g),var(--d));color:#fff;padding:18px 16px 56px;border-radius:0 0 24px 24px}
+.top h1{margin:0;font-size:22px}.row{display:flex;justify-content:space-between;align-items:center}
+.balcard{background:#fff;margin:-40px 14px 12px;border-radius:14px;padding:16px;box-shadow:0 3px 10px #0002}
+.bal{font-size:30px;font-weight:800;color:var(--d)}.card{background:#fff;border-radius:14px;padding:14px;margin:12px 14px;box-shadow:0 1px 4px #0001}
+h3{margin:0 0 8px;color:var(--d)}
+input{width:100%;padding:13px;margin:5px 0;font-size:16px;border:0;border-bottom:2px solid #cfd8cf;background:#fafafa;border-radius:6px 6px 0 0;outline:0}
+input:focus{border-color:var(--g)}
+button{width:100%;padding:14px;margin:8px 0 2px;background:var(--g);color:#fff;border:0;border-radius:28px;font-size:16px;font-weight:700;cursor:pointer}
+button.s{background:#fff;color:var(--d);border:2px solid var(--g)}
+.msg{padding:10px;border-radius:10px;margin:10px 14px;font-size:14px}.ok{background:#e3f4df;color:#1d5a12}.bad{background:#fde4e4;color:#8a1c1c}
+.tx{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:13px}
+.tx small{color:#888;display:block}.in{color:var(--d);font-weight:700}.out{color:#c62828;font-weight:700}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;display:flex;box-shadow:0 -2px 8px #0002}
+.nav b{flex:1;text-align:center;padding:12px 0;font-size:13px;color:#777;cursor:pointer}.nav b.on{color:var(--g)}
+.hide{display:none}.note{font-size:12px;color:#777}
+</style></head><body><div class="w">
+<div class="top"><div class="row"><h1>PatPesa</h1><small id="who"></small></div></div>
+<div id="msg"></div>
+
+<div id="auth" class="card" style="margin-top:-30px">
+ <h3>Sign in</h3>
+ <input id="phone" placeholder="Phone (07XXXXXXXX)" inputmode="tel" autocomplete="tel">
+ <input id="pin" type="password" placeholder="PIN (4-6 digits)" inputmode="numeric" maxlength="6" autocomplete="current-password">
+ <input id="name" placeholder="Name (for registering)">
+ <button onclick="login()">Log in</button><button class="s" onclick="register()">Register</button>
+</div>
+
+<div id="app" class="hide">
+ <div id="t_home">
+  <div class="balcard"><span class="note">PatPesa balance</span><div class="bal" id="bal">-</div></div>
+  <div class="card"><h3>Recent</h3><div id="recent"></div></div>
+ </div>
+ <div id="t_send" class="card hide"><h3>Send money</h3>
+  <input id="to" placeholder="Recipient phone" inputmode="tel"><input id="amt" type="number" min="1" step="0.01" placeholder="Amount (KES)">
+  <input id="spin" type="password" placeholder="Your PIN" inputmode="numeric" maxlength="6"><button onclick="send()">Send</button>
+  <div class="note">Fee: free up to KES 100, then 1%.</div></div>
+ <div id="t_top" class="card hide"><h3>Top up with M-Pesa</h3>
+  <input id="tphone" placeholder="M-Pesa number to prompt" inputmode="tel"><input id="tamt" type="number" min="1" step="1" placeholder="Amount (whole KES)">
+  <button onclick="topup()">Send M-Pesa prompt</button><div id="tstat" class="note"></div></div>
+ <div id="t_hist" class="card hide"><h3>History</h3><div id="hist"></div></div>
+ <div class="nav"><b data-t="t_home" onclick="tab('t_home')">Home</b><b data-t="t_send" onclick="tab('t_send')">Send</b>
+  <b data-t="t_top" onclick="tab('t_top')">Top up</b><b data-t="t_hist" onclick="tab('t_hist')">History</b><b onclick="logout()">Log out</b></div>
+</div>
+<script>
+const API=new URLSearchParams(location.search).get("api")||"";const $=i=>document.getElementById(i);
+let tok=sessionStorage.getItem("pp_tok"),me=null;
+const kes=n=>"KES "+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+function say(t,ok=true){$("msg").innerHTML='<div class="msg '+(ok?'ok':'bad')+'"></div>';$("msg").firstChild.textContent=t;clearTimeout(window.__t);window.__t=setTimeout(()=>$("msg").innerHTML="",6000)}
+async function api(path,method="GET",body){const r=await fetch(API+path,{method,headers:{"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{})},body:body?JSON.stringify(body):undefined});
+ let j={};try{j=await r.json()}catch(e){}if(r.status===401&&tok&&path!=="/api/login"){logout(true)}if(!r.ok)throw new Error(j.error||"Request failed");return j}
+function tab(id){["t_home","t_send","t_top","t_hist"].forEach(x=>$(x).classList.add("hide"));$(id).classList.remove("hide");
+ document.querySelectorAll(".nav b").forEach(b=>b.classList.toggle("on",b.dataset.t===id));if(id==="t_top"&&!$("tphone").value&&me)$("tphone").value="0"+me.phone.slice(3);refresh()}
+function row(t){const out=t.direction==="out";const who=out?t.to:(t.from||"M-Pesa");const e=document.createElement("div");e.className="tx";
+ const l=document.createElement("div");l.textContent=t.code+" · "+t.kind.replace("_"," ");const s=document.createElement("small");s.textContent=(out?"To +":"From ")+(who&&/^254/.test(who)?"+"+who.replace(/^\+/,""):who)+" · "+new Date(t.ts*1000).toLocaleString()+(t.note?" · "+t.note:"");l.appendChild(s);
+ const a=document.createElement("div");a.className=out?"out":"in";a.textContent=(out?"-":"+")+kes(t.amount);e.append(l,a);return e}
+async function refresh(){try{const m=await api("/api/me");me=m;$("who").textContent=m.name;$("bal").textContent=kes(m.balance);
+ const h=await api("/api/history");const f=(el,n)=>{el.innerHTML="";const L=h.items.slice(0,n);if(!L.length){el.textContent="No transactions yet";return}L.forEach(t=>el.appendChild(row(t)))};f($("recent"),4);f($("hist"),50)}catch(e){}}
+function enter(){$("auth").classList.add("hide");$("app").classList.remove("hide");tab("t_home")}
+async function login(){try{const j=await api("/api/login","POST",{phone:$("phone").value,pin:$("pin").value});tok=j.token;sessionStorage.setItem("pp_tok",tok);$("pin").value="";enter();say("Welcome "+j.name)}catch(e){say(e.message,false)}}
+async function register(){try{await api("/api/register","POST",{phone:$("phone").value,pin:$("pin").value,name:$("name").value});say("Registered. You can log in now.")}catch(e){say(e.message,false)}}
+async function logout(quiet){try{if(tok)await api("/api/logout","POST",{})}catch(e){}tok=null;me=null;sessionStorage.removeItem("pp_tok");$("app").classList.add("hide");$("auth").classList.remove("hide");if(quiet===true)say("Session ended. Log in again.",false)}
+async function send(){try{const j=await api("/api/transfer","POST",{to:$("to").value,amount:$("amt").value,pin:$("spin").value});$("spin").value="";$("amt").value="";
+ say("Sent "+kes(j.amount)+" to +"+j.to+". Fee "+kes(j.fee)+". Code "+j.code);tab("t_home")}catch(e){say(e.message,false)}}
+async function topup(){const stat=$("tstat");try{const j=await api("/api/topup","POST",{amount:$("tamt").value,phone:$("tphone").value});say(j.message);
+ for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,3000));stat.textContent="Waiting for PIN... ("+(i+1)+")";const s=await api("/api/stk/status/"+j.checkoutId);
+  if(s.status==="success"){stat.textContent="";say("Received "+kes(s.amount)+". M-Pesa receipt "+s.receipt);return tab("t_home")}
+  if(s.status==="failed"||s.status==="review"){stat.textContent="";return say("Payment not completed: "+(s.reason||"cancelled"),false)}}
+ stat.textContent="";say("Timed out waiting for the PIN",false)}catch(e){stat.textContent="";say(e.message,false)}}
+if(tok){enter()}
+</script></div></body></html>
