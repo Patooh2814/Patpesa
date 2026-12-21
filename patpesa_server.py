@@ -497,10 +497,18 @@ def run_schedules():
                     c.execute("UPDATE schedules SET next_run=?, last_status=? WHERE id=?", (nxt, status, sid))
         except Exception as e: print("SCHEDULE ERROR", sid, repr(e))
 
+
+SANDBOX_WD_TIMEOUT = 600
+def sweep_withdrawals(max_age=SANDBOX_WD_TIMEOUT):
+    """Sandbox only: no money really moves there, so a payout with no result is returned to the wallet. Production items stay held for manual checking."""
+    if ENV != "sandbox" or MOCK: return
+    c = conn(); ids = [r[0] for r in c.execute("SELECT orig_id FROM withdrawals WHERE status IN ('pending','review') AND created<?", (time.time() - max_age,)).fetchall()]; c.close()
+    for o in ids: settle_b2c(o, 1, None, "No result from the M-Pesa sandbox, so your money was returned")
+
 def scheduler_loop():
     while True:
         time.sleep(20)
-        try: run_schedules()
+        try: run_schedules(); sweep_withdrawals()
         except Exception as e: print("SCHEDULER ERROR", repr(e))
 
 
@@ -592,6 +600,7 @@ def send_b2c(orig_id, msisdn, amount):
     try:
         j = http_json(urllib.request.Request(BASE + B2C_PATH, data=json.dumps(body).encode(), headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"}))
     except Exception: raise Ambiguous()
+    print("B2C RESPONSE", orig_id, json.dumps({k: j.get(k) for k in ("ResponseCode", "ResponseDescription", "errorCode", "errorMessage")}))
     if str(j.get("ResponseCode")) == "0": return j.get("ConversationID")
     msg = j.get("errorMessage") or j.get("ResponseDescription") or ""
     if j.get("ResponseCode") is not None or (j.get("errorCode") and not re.match(r"HTTP 5", msg)): raise ApiError(400, "M-Pesa rejected the withdrawal: " + (msg or "unknown reason"))
@@ -660,6 +669,7 @@ def api_b2c_callback(secret, kind, body):
     if not hmac.compare_digest(secret, CALLBACK_SECRET): raise ApiError(404, "Not found")
     r = body.get("Result") or {}
     orig = r.get("OriginatorConversationID")
+    print("B2C CALLBACK", kind, orig, r.get("ResultCode"), r.get("ResultDesc"))
     if orig:
         if kind == "timeout": settle_b2c(orig, None)
         else: settle_b2c(orig, r.get("ResultCode"), r.get("TransactionID"), r.get("ResultDesc"), r.get("ConversationID"))
