@@ -2,26 +2,38 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#43b02a"><title>PatPesa</title>
 <style>
-:root{--g:#43b02a;--d:#2e7d1e}*{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,Roboto,sans-serif;background:#f2f4f2;margin:0;color:#222}
+:root{--g:#43b02a;--d:#2e7d1e;--bg:#f2f4f2;--c:#fff;--t:#222;--m:#777;--l:#eee;--in:#fafafa;--bd:#cfd8cf}
+body.dark{--bg:#121512;--c:#1e231e;--t:#e8ece8;--m:#9aa59a;--l:#2c342c;--in:#262d26;--bd:#3a463a;--d:#7fd665}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);margin:0;color:var(--t)}
 .w{max-width:440px;margin:auto;min-height:100vh;padding-bottom:70px}
-.top{background:linear-gradient(160deg,var(--g),var(--d));color:#fff;padding:18px 16px 56px;border-radius:0 0 24px 24px}
-.top h1{margin:0;font-size:22px}.row{display:flex;justify-content:space-between;align-items:center}
-.balcard{background:#fff;margin:-40px 14px 12px;border-radius:14px;padding:16px;box-shadow:0 3px 10px #0002}
-.bal{font-size:30px;font-weight:800;color:var(--d)}.card{background:#fff;border-radius:14px;padding:14px;margin:12px 14px;box-shadow:0 1px 4px #0001}
+.top{background:linear-gradient(160deg,#43b02a,#2e7d1e);color:#fff;padding:18px 16px 56px;border-radius:0 0 24px 24px}
+.top h1{margin:0;font-size:22px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.balcard{background:var(--c);margin:-40px 14px 12px;border-radius:14px;padding:16px;box-shadow:0 3px 10px #0002}
+.bal{font-size:30px;font-weight:800;color:var(--d)}.card{background:var(--c);border-radius:14px;padding:14px;margin:12px 14px;box-shadow:0 1px 4px #0001}
 h3{margin:0 0 8px;color:var(--d)}
-input{width:100%;padding:13px;margin:5px 0;font-size:16px;border:0;border-bottom:2px solid #cfd8cf;background:#fafafa;border-radius:6px 6px 0 0;outline:0}
+input,select{width:100%;padding:13px;margin:5px 0;font-size:16px;border:0;border-bottom:2px solid var(--bd);background:var(--in);color:var(--t);border-radius:6px 6px 0 0;outline:0}
 input:focus{border-color:var(--g)}
 button{width:100%;padding:14px;margin:8px 0 2px;background:var(--g);color:#fff;border:0;border-radius:28px;font-size:16px;font-weight:700;cursor:pointer}
-button.s{background:#fff;color:var(--d);border:2px solid var(--g)}
+button.s{background:var(--c);color:var(--d);border:2px solid var(--g)}button.r{background:#c62828}
+button.sm{width:auto;padding:8px 14px;font-size:13px;margin:0}
+.chip{background:#ffffff33;color:#fff;border:0;border-radius:16px;padding:6px 12px;font-size:12px;width:auto;margin:0;font-weight:600}
 .msg{padding:10px;border-radius:10px;margin:10px 14px;font-size:14px}.ok{background:#e3f4df;color:#1d5a12}.bad{background:#fde4e4;color:#8a1c1c}
-.tx{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:13px}
-.tx small{color:#888;display:block}.in{color:var(--d);font-weight:700}.out{color:#c62828;font-weight:700}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#fff;display:flex;box-shadow:0 -2px 8px #0002}
-.nav b{flex:1;text-align:center;padding:12px 0;font-size:13px;color:#777;cursor:pointer}.nav b.on{color:var(--g)}
-.hide{display:none}.note{font-size:12px;color:#777}
+.tx{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--l);font-size:13px;cursor:pointer}
+.tx small{color:var(--m);display:block}.in{color:var(--d);font-weight:700}.out{color:#e05353;font-weight:700}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:var(--c);display:flex;box-shadow:0 -2px 8px #0002}
+.nav b{flex:1;text-align:center;padding:12px 0;font-size:13px;color:var(--m);cursor:pointer}.nav b.on{color:var(--g)}
+.hide{display:none}.note{font-size:12px;color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 14px}
+.grid div{background:var(--c);border-radius:12px;padding:14px 4px;text-align:center;font-size:13px;box-shadow:0 1px 4px #0001;cursor:pointer}
+.grid span{display:block;font-size:22px;margin-bottom:4px}
+.item{padding:10px 0;border-bottom:1px solid var(--l);font-size:14px}.item .row{margin-top:6px}
+.bar{height:8px;background:var(--l);border-radius:4px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--g)}
+.back{background:none;color:var(--d);width:auto;padding:0;margin:0 0 6px;font-size:14px;text-align:left}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--l);color:var(--m)}
+canvas{max-width:100%;image-rendering:pixelated;background:#fff;border-radius:8px}
+video{width:100%;border-radius:10px}
 </style></head><body><div class="w">
-<div class="top"><div class="row"><h1>PatPesa</h1><small id="who"></small></div></div>
+<div class="top"><div class="row"><h1>PatPesa</h1><div class="row"><small id="who"></small><button class="chip" id="dk" onclick="dark()">Dark</button></div></div></div>
 <div id="msg"></div>
 
 <div id="auth" class="card" style="margin-top:-30px">
@@ -30,48 +42,253 @@ button.s{background:#fff;color:var(--d);border:2px solid var(--g)}
  <input id="pin" type="password" placeholder="PIN (4-6 digits)" inputmode="numeric" maxlength="6" autocomplete="current-password">
  <input id="name" placeholder="Name (for registering)">
  <button onclick="login()">Log in</button><button class="s" onclick="register()">Register</button>
+ <button class="s hide" id="fpbtn" onclick="fpLogin()">&#128274; Log in with fingerprint / face</button>
 </div>
 
 <div id="app" class="hide">
  <div id="t_home">
-  <div class="balcard"><span class="note">PatPesa balance</span><div class="bal" id="bal">-</div></div>
+  <div class="balcard"><div class="row"><span class="note">PatPesa balance</span><a class="note" href="#" onclick="hideBal();return false" style="color:var(--d)">Show/Hide</a></div><div class="bal" id="bal">-</div><div class="note" id="potsum"></div></div>
+  <div class="grid">
+   <div onclick="tab('t_send')"><span>&#10148;</span>Send</div><div onclick="tab('t_req')"><span>&#8681;</span>Request</div><div onclick="tab('t_top')"><span>+</span>Top up</div>
+   <div onclick="tab('t_pots')"><span>&#9733;</span>Savings</div><div onclick="tab('t_sched')"><span>&#9200;</span>Scheduled</div><div onclick="tab('t_qr')"><span>&#9638;</span>QR code</div>
+   <div onclick="tab('t_con')"><span>&#9742;</span>Contacts</div><div onclick="tab('t_hist')"><span>&#8635;</span>History</div><div onclick="tab('t_wd')"><span>&#8689;</span>Withdraw</div>
+  </div>
   <div class="card"><h3>Recent</h3><div id="recent"></div></div>
+  <div class="card"><h3>Change PIN</h3><input id="cp_old" type="password" placeholder="Current PIN" inputmode="numeric" maxlength="6">
+   <input id="cp_new" type="password" placeholder="New PIN (4-6 digits)" inputmode="numeric" maxlength="6">
+   <input id="cp_new2" type="password" placeholder="Repeat new PIN" inputmode="numeric" maxlength="6">
+   <div class="note">Changing your PIN signs you out of other devices and turns off fingerprint login.</div><button onclick="changePin()">Change PIN</button></div>
+  <div class="card" id="fpcard"><h3>Fingerprint / face login</h3><div class="note" id="fpnote"></div>
+   <input id="fppin" type="password" placeholder="Your PIN" inputmode="numeric" maxlength="6">
+   <button id="fpon" onclick="fpEnable()">Turn on</button><button id="fpoff" class="s hide" onclick="fpDisable()">Turn off</button></div>
  </div>
- <div id="t_send" class="card hide"><h3>Send money</h3>
-  <input id="to" placeholder="Recipient phone" inputmode="tel"><input id="amt" type="number" min="1" step="0.01" placeholder="Amount (KES)">
-  <input id="spin" type="password" placeholder="Your PIN" inputmode="numeric" maxlength="6"><button onclick="send()">Send</button>
-  <div class="note">Fee: free up to KES 100, then 1%.</div></div>
- <div id="t_top" class="card hide"><h3>Top up with M-Pesa</h3>
+
+ <div id="t_send" class="card hide"><button class="back" onclick="tab('t_home')">&larr; Home</button><h3>Send money</h3>
+  <select id="pick" onchange="if(this.value)$('to').value=this.value;checkTo()"><option value="">Pick a contact...</option></select>
+  <input id="to" placeholder="Recipient phone" inputmode="tel" oninput="checkTo()"><div class="note" id="tonote"></div>
+  <input id="amt" type="number" min="1" step="0.01" placeholder="Amount (KES)" oninput="feeNote()">
+  <input id="snote" placeholder="Note (optional)" maxlength="60">
+  <input id="spin" type="password" placeholder="Your PIN" inputmode="numeric" maxlength="6"><div class="note" id="feen">Fee: free up to KES 100, then 1%.</div>
+  <button onclick="send()">Send</button></div>
+
+
+ <div id="t_wd" class="hide"><div class="card"><button class="back" onclick="tab('t_home')">&larr; Home</button><h3>Withdraw to M-Pesa</h3>
+  <div class="note" id="wdnote"></div>
+  <select id="wdnum"></select><input id="wdamt" type="number" min="10" step="1" placeholder="Amount (whole KES)" oninput="wdFee()">
+  <input id="wdpin" type="password" placeholder="Your PIN" inputmode="numeric" maxlength="6"><div class="note" id="wdfee"></div>
+  <button id="wdbtn" onclick="withdraw()">Withdraw</button><div id="wdstat" class="note"></div></div>
+  <div class="card"><h3>Recent withdrawals</h3><div id="wdlist"></div></div></div>
+ <div id="t_req" class="hide"><div class="card"><button class="back" onclick="tab('t_home')">&larr; Home</button><h3>Request money</h3>
+  <input id="rfrom" placeholder="Ask this number (07..)" inputmode="tel"><input id="ramt" type="number" min="1" step="0.01" placeholder="Amount (KES)">
+  <input id="rnote" placeholder="What for? (optional)" maxlength="60"><button onclick="reqCreate()">Send request</button></div>
+  <div class="card"><h3>Asked of you</h3><input id="rpin" type="password" placeholder="Your PIN (to pay)" inputmode="numeric" maxlength="6"><div id="rin"></div></div>
+  <div class="card"><h3>You asked</h3><div id="rout"></div></div></div>
+
+ <div id="t_top" class="card hide"><button class="back" onclick="tab('t_home')">&larr; Home</button><h3>Top up with M-Pesa</h3>
   <input id="tphone" placeholder="M-Pesa number to prompt" inputmode="tel"><input id="tamt" type="number" min="1" step="1" placeholder="Amount (whole KES)">
   <button onclick="topup()">Send M-Pesa prompt</button><div id="tstat" class="note"></div></div>
- <div id="t_hist" class="card hide"><h3>History</h3><div id="hist"></div></div>
+
+ <div id="t_pots" class="hide"><div class="card"><button class="back" onclick="tab('t_home')">&larr; Home</button><h3>Savings pots</h3>
+  <div class="note">Money in a pot is set aside from your wallet balance. You can move it back any time.</div>
+  <input id="pname" placeholder="Pot name (e.g. Rent)" maxlength="30"><input id="ptarget" type="number" min="1" step="0.01" placeholder="Target (KES, optional)">
+  <button onclick="potCreate()">Create pot</button></div><div class="card"><div id="pots"></div></div></div>
+
+ <div id="t_sched" class="hide"><div class="card"><button class="back" onclick="tab('t_home')">&larr; Home</button><h3>Scheduled payments</h3>
+  <input id="sto" placeholder="Recipient phone" inputmode="tel"><input id="samt" type="number" min="1" step="0.01" placeholder="Amount (KES)">
+  <input id="snt" placeholder="Note (optional)" maxlength="40"><input id="sat" type="datetime-local">
+  <select id="srep"><option value="once">Once</option><option value="daily">Every day</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select>
+  <input id="sp" type="password" placeholder="Your PIN (authorises this schedule)" inputmode="numeric" maxlength="6">
+  <div class="note">It is paid automatically from your balance at that time, with the normal fee. If your balance is too low it fails and is shown here.</div>
+  <button onclick="schCreate()">Schedule</button></div><div class="card"><div id="sch"></div></div></div>
+
+ <div id="t_qr" class="card hide"><button class="back" onclick="tab('t_home')">&larr; Home</button><h3>My QR code</h3>
+  <input id="qamt" type="number" min="1" step="0.01" placeholder="Amount to ask for (optional)" oninput="genQR()">
+  <div style="text-align:center"><canvas id="qr_c"></canvas><div class="note" id="qr_txt"></div></div>
+  <button class="s" onclick="scanQR()">Scan a PatPesa QR</button><video id="qv" class="hide" playsinline></video>
+  <input id="qpaste" placeholder="...or paste QR text (patpesa:2547...)"><button class="s" onclick="handleQR($('qpaste').value)">Use pasted text</button></div>
+
+ <div id="t_con" class="hide"><div class="card"><button class="back" onclick="tab('t_home')">&larr; Home</button><h3>Contacts</h3>
+  <input id="cname" placeholder="Name" maxlength="30"><input id="cphone" placeholder="Phone (07..)" inputmode="tel"><button onclick="conSave()">Save contact</button></div>
+  <div class="card"><div id="cons"></div></div></div>
+
+ <div id="t_hist" class="hide"><div class="card"><button class="back" onclick="tab('t_home')">&larr; Home</button><h3>History</h3>
+  <input id="hq" placeholder="Search code, name, number or note" oninput="drawHist()"><div id="hist"></div></div>
+  <div id="rc" class="card hide"></div></div>
+
  <div class="nav"><b data-t="t_home" onclick="tab('t_home')">Home</b><b data-t="t_send" onclick="tab('t_send')">Send</b>
   <b data-t="t_top" onclick="tab('t_top')">Top up</b><b data-t="t_hist" onclick="tab('t_hist')">History</b><b onclick="logout()">Log out</b></div>
 </div>
 <script>
 const API=new URLSearchParams(location.search).get("api")||"";const $=i=>document.getElementById(i);
-let tok=sessionStorage.getItem("pp_tok"),me=null;
+let tok=sessionStorage.getItem("pp_tok"),me=null,contacts=[],hist=[],balHidden=false;
+const SCREENS=["t_home","t_wd","t_send","t_req","t_top","t_pots","t_sched","t_qr","t_con","t_hist"];
 const kes=n=>"KES "+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-function say(t,ok=true){$("msg").innerHTML='<div class="msg '+(ok?'ok':'bad')+'"></div>';$("msg").firstChild.textContent=t;clearTimeout(window.__t);window.__t=setTimeout(()=>$("msg").innerHTML="",6000)}
+const ph=p=>p?(String(p).startsWith("254")?"+"+p:p):"";
+const loc=p=>p&&String(p).startsWith("254")?"0"+String(p).slice(3):p;
+const cname=p=>{const c=contacts.find(x=>x.phone===p);return c?c.name:null};
+function who(p){const n=cname(p);return n?n+" ("+ph(p)+")":ph(p)}
+function E(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function say(t,ok=true){$("msg").innerHTML='<div class="msg '+(ok?'ok':'bad')+'"></div>';$("msg").firstChild.textContent=t;clearTimeout(window.__t);window.__t=setTimeout(()=>$("msg").innerHTML="",7000)}
 async function api(path,method="GET",body){const r=await fetch(API+path,{method,headers:{"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{})},body:body?JSON.stringify(body):undefined});
- let j={};try{j=await r.json()}catch(e){}if(r.status===401&&tok&&path!=="/api/login"){logout(true)}if(!r.ok)throw new Error(j.error||"Request failed");return j}
-function tab(id){["t_home","t_send","t_top","t_hist"].forEach(x=>$(x).classList.add("hide"));$(id).classList.remove("hide");
- document.querySelectorAll(".nav b").forEach(b=>b.classList.toggle("on",b.dataset.t===id));if(id==="t_top"&&!$("tphone").value&&me)$("tphone").value="0"+me.phone.slice(3);refresh()}
-function row(t){const out=t.direction==="out";const who=out?t.to:(t.from||"M-Pesa");const e=document.createElement("div");e.className="tx";
- const l=document.createElement("div");l.textContent=t.code+" · "+t.kind.replace("_"," ");const s=document.createElement("small");s.textContent=(out?"To +":"From ")+(who&&/^254/.test(who)?"+"+who.replace(/^\+/,""):who)+" · "+new Date(t.ts*1000).toLocaleString()+(t.note?" · "+t.note:"");l.appendChild(s);
- const a=document.createElement("div");a.className=out?"out":"in";a.textContent=(out?"-":"+")+kes(t.amount);e.append(l,a);return e}
-async function refresh(){try{const m=await api("/api/me");me=m;$("who").textContent=m.name;$("bal").textContent=kes(m.balance);
- const h=await api("/api/history");const f=(el,n)=>{el.innerHTML="";const L=h.items.slice(0,n);if(!L.length){el.textContent="No transactions yet";return}L.forEach(t=>el.appendChild(row(t)))};f($("recent"),4);f($("hist"),50)}catch(e){}}
-function enter(){$("auth").classList.add("hide");$("app").classList.remove("hide");tab("t_home")}
-async function login(){try{const j=await api("/api/login","POST",{phone:$("phone").value,pin:$("pin").value});tok=j.token;sessionStorage.setItem("pp_tok",tok);$("pin").value="";enter();say("Welcome "+j.name)}catch(e){say(e.message,false)}}
-async function register(){try{await api("/api/register","POST",{phone:$("phone").value,pin:$("pin").value,name:$("name").value});say("Registered. You can log in now.")}catch(e){say(e.message,false)}}
-async function logout(quiet){try{if(tok)await api("/api/logout","POST",{})}catch(e){}tok=null;me=null;sessionStorage.removeItem("pp_tok");$("app").classList.add("hide");$("auth").classList.remove("hide");if(quiet===true)say("Session ended. Log in again.",false)}
-async function send(){try{const j=await api("/api/transfer","POST",{to:$("to").value,amount:$("amt").value,pin:$("spin").value});$("spin").value="";$("amt").value="";
- say("Sent "+kes(j.amount)+" to +"+j.to+". Fee "+kes(j.fee)+". Code "+j.code);tab("t_home")}catch(e){say(e.message,false)}}
-async function topup(){const stat=$("tstat");try{const j=await api("/api/topup","POST",{amount:$("tamt").value,phone:$("tphone").value});say(j.message);
+ let j={};try{j=await r.json()}catch(e){}if(r.status===401&&tok&&path!=="/api/login"&&!/PIN/.test(j.error||""))logout(true);if(!r.ok)throw new Error(j.error||"Request failed");return j}
+const go=(fn)=>async(...a)=>{try{await fn(...a)}catch(e){say(e.message,false)}};
+function dark(f){const on=f===undefined?!document.body.classList.contains("dark"):f;document.body.classList.toggle("dark",on);localStorage.setItem("pp_dark",on?"1":"0");$("dk").textContent=on?"Light":"Dark"}
+dark(localStorage.getItem("pp_dark")==="1");
+function hideBal(){balHidden=!balHidden;drawBal()}
+function drawBal(){$("bal").textContent=me?(balHidden?"KES ••••":kes(me.balance)):"-"}
+function tab(id){SCREENS.forEach(x=>$(x).classList.add("hide"));$(id).classList.remove("hide");$("rc").classList.add("hide");
+ document.querySelectorAll(".nav b").forEach(b=>b.classList.toggle("on",b.dataset.t===id));
+ if(id==="t_top"&&!$("tphone").value&&me)$("tphone").value=loc(me.phone);
+ if(id==="t_qr")genQR();if(id!=="t_qr")stopScan();
+ refresh();({t_send:loadContacts,t_con:loadContacts,t_req:loadReq,t_wd:loadWd,t_pots:loadPots,t_sched:loadSched})[id]?.()}
+function row(t){const out=t.direction==="out";const other=out?t.to:t.from;const e=E("div","tx");
+ const l=E("div",null,t.code+" · "+t.kind.replace(/_/g," "));
+ const lbl=other?(out?"To ":"From ")+who(other):(t.kind==="MPESA_TOPUP"?"From M-Pesa":t.kind==="MPESA_WITHDRAW"?"To M-Pesa":"");
+ l.appendChild(E("small",null,lbl+" · "+new Date(t.ts*1000).toLocaleString()+(t.note?" · "+t.note:"")));
+ e.append(l,E("div",out?"out":"in",(out?"-":"+")+kes(t.amount)));e.onclick=()=>showReceipt(t);return e}
+function drawHist(){const q=($("hq").value||"").toLowerCase();const el=$("hist");el.innerHTML="";
+ const L=hist.filter(t=>!q||[t.code,t.kind,t.note,t.from,t.to,cname(t.from),cname(t.to)].join(" ").toLowerCase().includes(q));
+ if(!L.length)el.textContent="No transactions";L.forEach(t=>el.appendChild(row(t)))}
+function showReceipt(t){const out=t.direction==="out";const lines=["PatPesa receipt","Code: "+t.code,"Type: "+t.kind.replace(/_/g," "),
+ (out?"To: ":"From: ")+(((out?t.to:t.from)&&who(out?t.to:t.from))||"M-Pesa"),"Amount: "+kes(t.amount),"Fee: "+kes(t.fee),"Date: "+new Date(t.ts*1000).toLocaleString()];
+ if(t.note)lines.push("Note: "+t.note);const rc=$("rc");rc.innerHTML="";rc.appendChild(E("h3",null,"Receipt"));
+ lines.slice(1).forEach(x=>rc.appendChild(E("div","item",x)));const txt=lines.join("\n");
+ const b1=E("button","s","Copy");b1.onclick=()=>navigator.clipboard.writeText(txt).then(()=>say("Receipt copied"),()=>say("Copy not allowed here",false));rc.appendChild(b1);
+ if(navigator.share){const b2=E("button",null,"Share");b2.onclick=()=>navigator.share({title:"PatPesa receipt",text:txt}).catch(()=>{});rc.appendChild(b2)}
+ const b3=E("button","s","Close");b3.onclick=()=>rc.classList.add("hide");rc.appendChild(b3);rc.classList.remove("hide");rc.scrollIntoView({behavior:"smooth"})}
+async function refresh(){try{me=await api("/api/me");$("who").textContent=me.name;drawBal();
+ const h=await api("/api/history");hist=h.items;const r=$("recent");r.innerHTML="";if(!hist.length)r.textContent="No transactions yet";hist.slice(0,4).forEach(t=>r.appendChild(row(t)));drawHist();
+ api("/api/pots").then(p=>{const s=p.items.reduce((a,x)=>a+x.balance,0);$("potsum").textContent=s>0?"+ "+kes(s)+" in savings pots":""}).catch(()=>{})}catch(e){}}
+async function loadContacts(){try{contacts=(await api("/api/contacts")).items}catch(e){return}
+ const p=$("pick");p.innerHTML='<option value="">Pick a contact...</option>';contacts.forEach(c=>{const o=E("option",null,c.name+" · "+loc(c.phone));o.value=loc(c.phone);p.appendChild(o)});
+ const el=$("cons");el.innerHTML="";if(!contacts.length)el.textContent="No contacts yet";
+ contacts.forEach(c=>{const d=E("div","item");d.appendChild(E("div",null,c.name+" · "+ph(c.phone)));const r=E("div","row");
+  const s=E("button","sm","Send");s.onclick=()=>{tab("t_send");$("to").value=loc(c.phone);checkTo()};
+  const q=E("button","sm s","Request");q.onclick=()=>{tab("t_req");$("rfrom").value=loc(c.phone)};
+  const x=E("button","sm r","Delete");x.onclick=go(async()=>{await api("/api/contacts/delete","POST",{phone:c.phone});loadContacts()});r.append(s,q,x);d.appendChild(r);el.appendChild(d)})}
+const conSave=go(async()=>{await api("/api/contacts/save","POST",{name:$("cname").value,phone:$("cphone").value});$("cname").value=$("cphone").value="";say("Contact saved");loadContacts()});
+let lk=null;function checkTo(){clearTimeout(lk);$("tonote").textContent="";const v=$("to").value.trim();if(v.length<10)return;
+ lk=setTimeout(go(async()=>{const r=await api("/api/lookup","POST",{phone:v});const n=cname("254"+v.replace(/^0/,""));$("tonote").textContent=(r.registered?"Registered on PatPesa":"Not registered on PatPesa - cannot receive money yet")+(n?" · "+n:"")}),400)}
+function feeNote(){const a=parseFloat($("amt").value);if(!(a>0)){$("feen").textContent="Fee: free up to KES 100, then 1%.";return}
+ const c=Math.round(a*100),f=c<=10000?0:Math.round(c*0.01);$("feen").textContent="Fee "+kes(f/100)+" · total taken "+kes((c+f)/100)}
+const send=go(async()=>{const j=await api("/api/transfer","POST",{to:$("to").value,amount:$("amt").value,pin:$("spin").value,note:$("snote").value});
+ $("spin").value=$("amt").value=$("snote").value="";say("Sent "+kes(j.amount)+" to "+who(j.to)+". Fee "+kes(j.fee)+". Code "+j.code);tab("t_home")});
+const reqCreate=go(async()=>{await api("/api/requests/create","POST",{from:$("rfrom").value,amount:$("ramt").value,note:$("rnote").value});$("ramt").value=$("rnote").value="";say("Request sent");loadReq()});
+async function loadReq(){const r=await api("/api/requests");const a=$("rin"),b=$("rout");a.innerHTML=b.innerHTML="";
+ const open=r.incoming.filter(x=>x.status==="pending");if(!open.length)a.textContent="Nothing waiting";
+ open.forEach(x=>{const d=E("div","item");d.appendChild(E("div",null,(cname(x.phone)||x.name)+" ("+ph(x.phone)+") asks "+kes(x.amount)+(x.note?" · "+x.note:"")));const rw=E("div","row");
+  const p=E("button","sm","Pay");p.onclick=go(async()=>{const j=await api("/api/requests/pay","POST",{id:x.id,pin:$("rpin").value});$("rpin").value="";say("Paid "+kes(j.amount)+". Code "+j.code);loadReq();refresh()});
+  const n=E("button","sm s","Decline");n.onclick=go(async()=>{await api("/api/requests/decline","POST",{id:x.id});loadReq()});rw.append(p,n);d.appendChild(rw);a.appendChild(d)});
+ if(!r.outgoing.length)b.textContent="No requests yet";
+ r.outgoing.forEach(x=>{const d=E("div","item");d.appendChild(E("div",null,"From "+(cname(x.phone)||x.name)+" ("+ph(x.phone)+"): "+kes(x.amount)+(x.note?" · "+x.note:"")));
+  const rw=E("div","row");rw.appendChild(E("span","tag",x.status));if(x.status==="pending"){const c=E("button","sm s","Cancel");c.onclick=go(async()=>{await api("/api/requests/cancel","POST",{id:x.id});loadReq()});rw.appendChild(c)}d.appendChild(rw);b.appendChild(d)})}
+async function loadPots(){const r=await api("/api/pots");const el=$("pots");el.innerHTML="";if(!r.items.length)el.textContent="No pots yet";
+ r.items.forEach(p=>{const d=E("div","item");d.appendChild(E("div",null,p.name+" · "+kes(p.balance)+(p.target?" of "+kes(p.target):"")));
+  if(p.target){const bar=E("div","bar"),i=E("i");i.style.width=Math.min(100,p.balance/p.target*100)+"%";bar.appendChild(i);d.appendChild(bar)}
+  const inp=E("input");inp.type="number";inp.placeholder="Amount (KES)";inp.step="0.01";d.appendChild(inp);const rw=E("div","row");
+  const mv=dir=>go(async()=>{await api("/api/pots/move","POST",{id:p.id,amount:inp.value,direction:dir});say(dir==="in"?"Saved":"Withdrawn");loadPots();refresh()});
+  const a=E("button","sm","Add");a.onclick=mv("in");const w=E("button","sm s","Withdraw");w.onclick=mv("out");
+  const x=E("button","sm r","Close");x.onclick=go(async()=>{if(!confirm("Close this pot and return its money to your wallet?"))return;await api("/api/pots/delete","POST",{id:p.id});loadPots();refresh()});
+  rw.append(a,w,x);d.appendChild(rw);el.appendChild(d)})}
+const potCreate=go(async()=>{await api("/api/pots/create","POST",{name:$("pname").value,target:$("ptarget").value});$("pname").value=$("ptarget").value="";loadPots()});
+async function loadSched(){const r=await api("/api/schedules");const el=$("sch");el.innerHTML="";if(!r.items.length)el.textContent="Nothing scheduled";
+ r.items.forEach(s=>{const d=E("div","item");d.appendChild(E("div",null,kes(s.amount)+" to "+who(s.to)+(s.note?" · "+s.note:"")));
+  d.appendChild(E("small","note",(s.active?"Next: "+new Date(s.next*1000).toLocaleString():"Finished")+" · "+s.repeat+(s.last?" · "+s.last:"")));
+  if(s.active){const c=E("button","sm s","Cancel");c.onclick=go(async()=>{await api("/api/schedules/cancel","POST",{id:s.id});loadSched()});d.appendChild(c)}el.appendChild(d)})}
+const schCreate=go(async()=>{const v=$("sat").value;if(!v)throw new Error("Pick a date and time");
+ await api("/api/schedules/create","POST",{to:$("sto").value,amount:$("samt").value,note:$("snt").value,at:new Date(v).getTime()/1000,repeat:$("srep").value,pin:$("sp").value});
+ $("sp").value=$("samt").value=$("snt").value="";say("Scheduled");loadSched()});
+function qrMatrix(text){const data=[...new TextEncoder().encode(text)];
+ const ECC=[7,10,15,20,26,18,20,24,30,18],NB=[1,1,1,1,1,2,2,2,2,4];
+ const rawMods=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+ const capOf=v=>Math.floor(rawMods(v)/8)-ECC[v-1]*NB[v-1];
+ let ver=1;for(;ver<=10;ver++){if(Math.ceil((4+(ver<10?8:16)+8*data.length)/8)<=capOf(ver))break}
+ if(ver>10)throw new Error("Text too long");
+ const size=ver*4+17,cap=capOf(ver),bits=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+ put(4,4);put(data.length,ver<10?8:16);data.forEach(b=>put(b,8));put(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+ for(let pad=0xEC;bits.length<cap*8;pad^=0xEC^0x11)put(pad,8);
+ const cw=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b*2+bits[i+j];cw.push(b)}
+ const nb=NB[ver-1],el=ECC[ver-1],raw=Math.floor(rawMods(ver)/8),ns=nb-raw%nb,sl=Math.floor(raw/nb);
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+ const div=new Array(el).fill(0);div[el-1]=1;let root=1;
+ for(let i=0;i<el;i++){for(let j=0;j<el;j++){div[j]=mul(div[j],root);if(j+1<el)div[j]^=div[j+1]}root=mul(root,2)}
+ const blocks=[];let k=0;
+ for(let i=0;i<nb;i++){const len=sl-el+(i<ns?0:1),dat=cw.slice(k,k+len);k+=len;const rem=new Array(el).fill(0);
+  dat.forEach(b=>{const f=b^rem.shift();rem.push(0);div.forEach((c,x)=>{rem[x]^=mul(c,f)})});if(i<ns)dat.push(0);blocks.push(dat.concat(rem))}
+ const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+ const M=Array.from({length:size},()=>new Array(size).fill(false)),F=Array.from({length:size},()=>new Array(size).fill(false));
+ const set=(x,y,c)=>{M[y][x]=c;F[y][x]=true};
+ for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ [[3,3],[size-4,3],[3,size-4]].forEach(([cx,cy])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x>=0&&x<size&&y>=0&&y<size){const q=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,q!==2&&q!==4)}}});
+ const ap=[];if(ver>1){const na=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(na*2-2))*2;ap.push(6);for(let p=size-7;ap.length<na;p-=step)ap.splice(1,0,p)}
+ const n=ap.length;for(let i=0;i<n;i++)for(let j=0;j<n;j++){if((i===0&&j===0)||(i===0&&j===n-1)||(i===n-1&&j===0))continue;
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+ const fmt=()=>{const dd=8;let r=dd;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((dd<<10)|r)^0x5412,g=i=>((b>>>i)&1)===1;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(size-1-i,8,g(i));for(let i=8;i<15;i++)set(8,size-15+i,g(i));set(8,size-8,true)};
+ fmt();
+ if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(ver<<12)|r;for(let i=0;i<18;i++){const c=((b>>>i)&1)===1,a=size-11+i%3,bb=Math.floor(i/3);set(a,bb,c);set(bb,a,c)}}
+ let idx=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+  if(!F[y][x]&&idx<all.length*8){M[y][x]=((all[idx>>>3]>>>(7-(idx&7)))&1)===1;idx++}}}
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&(x+y)%2===0)M[y][x]=!M[y][x];
+ return M}
+
+function drawQR(text){const M=qrMatrix(text),s=6,q=4,n=M.length,c=$("qr_c");c.width=c.height=(n+2*q)*s;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(M[y][x])g.fillRect((x+q)*s,(y+q)*s,s,s);$("qr_txt").textContent=text}
+function genQR(){if(!me)return;const a=parseFloat($("qamt").value);drawQR("patpesa:"+me.phone+(a>0?"?amt="+a:""))}
+function stopScan(){const v=$("qv");if(v.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null}v.classList.add("hide")}
+function handleQR(t){const m=/^patpesa:(254[17]\d{8})(?:\?amt=([\d.]+))?$/.exec((t||"").trim());if(!m)return say("That is not a PatPesa QR",false);
+ tab("t_send");$("to").value=loc(m[1]);if(m[2])$("amt").value=m[2];checkTo();feeNote();say("Recipient filled in. Enter your PIN to send.")}
+const scanQR=go(async()=>{if(!("BarcodeDetector" in window)||!navigator.mediaDevices)throw new Error("Camera scanning is not supported in this browser. Paste the QR text instead.");
+ const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}),v=$("qv");v.srcObject=st;v.classList.remove("hide");await v.play();
+ const bd=new BarcodeDetector({formats:["qr_code"]});const tick=async()=>{if(!v.srcObject)return;try{const r=await bd.detect(v);if(r.length){const t=r[0].rawValue;stopScan();handleQR(t);return}}catch(e){}requestAnimationFrame(tick)};tick()});
+function enter(){fpUi();$("auth").classList.add("hide");$("app").classList.remove("hide");loadContacts();tab("t_home")}
+const login=go(async()=>{const j=await api("/api/login","POST",{phone:$("phone").value,pin:$("pin").value});tok=j.token;sessionStorage.setItem("pp_tok",tok);$("pin").value="";enter();say("Welcome "+j.name)});
+const register=go(async()=>{await api("/api/register","POST",{phone:$("phone").value,pin:$("pin").value,name:$("name").value});say("Registered. You can log in now.")});
+async function logout(quiet){try{if(tok)await api("/api/logout","POST",{})}catch(e){}tok=null;me=null;sessionStorage.removeItem("pp_tok");stopScan();$("app").classList.add("hide");$("auth").classList.remove("hide");if(quiet===true)say("Session ended. Log in again.",false)}
+const topup=go(async()=>{const stat=$("tstat");try{const j=await api("/api/topup","POST",{amount:$("tamt").value,phone:$("tphone").value});say(j.message);
  for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,3000));stat.textContent="Waiting for PIN... ("+(i+1)+")";const s=await api("/api/stk/status/"+j.checkoutId);
   if(s.status==="success"){stat.textContent="";say("Received "+kes(s.amount)+". M-Pesa receipt "+s.receipt);return tab("t_home")}
   if(s.status==="failed"||s.status==="review"){stat.textContent="";return say("Payment not completed: "+(s.reason||"cancelled"),false)}}
- stat.textContent="";say("Timed out waiting for the PIN",false)}catch(e){stat.textContent="";say(e.message,false)}}
+ stat.textContent="";say("Timed out waiting for the PIN",false)}catch(e){stat.textContent="";throw e}});
+
+/* fingerprint: the phone's own unlock gates a revocable device token. Sending money still needs the PIN. */
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const fpSupported=async()=>!!(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>false));
+const dev=()=>{try{return JSON.parse(localStorage.getItem("pp_dev")||"null")}catch(e){return null}};
+async function fpUi(){const ok=await fpSupported(),d=dev();$("fpbtn").classList.toggle("hide",!(ok&&d));
+ $("fpnote").textContent=ok?(d?"On for this device. You can log in without typing your PIN. Sending money still asks for your PIN.":"Log in with this phone's fingerprint or face unlock. Sending money still asks for your PIN."):"This browser or device does not support fingerprint login.";
+ $("fpon").classList.toggle("hide",!ok||!!d);$("fpoff").classList.toggle("hide",!d);$("fppin").classList.toggle("hide",!ok||!!d)}
+const fpEnable=go(async()=>{if(!await fpSupported())throw new Error("Fingerprint login is not available on this device");
+ const cred=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:"PatPesa"},user:{id:rnd(16),name:me.phone,displayName:me.name},
+  pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});
+ const j=await api("/api/device/enable","POST",{pin:$("fppin").value});$("fppin").value="";
+ localStorage.setItem("pp_dev",JSON.stringify({id:b64(cred.rawId),token:j.deviceToken}));say("Fingerprint login is on");fpUi()});
+const fpDisable=go(async()=>{try{await api("/api/device/disable","POST",{})}catch(e){}localStorage.removeItem("pp_dev");say("Fingerprint login is off");fpUi()});
+const fpLogin=go(async()=>{const d=dev();if(!d)throw new Error("Fingerprint login is not set up on this device");
+ try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:unb64(d.id)}],userVerification:"required",timeout:60000}})}
+ catch(e){throw new Error("Fingerprint not confirmed")}
+ try{const j=await api("/api/device/login","POST",{deviceToken:d.token});tok=j.token;sessionStorage.setItem("pp_tok",tok);enter();say("Welcome "+j.name)}
+ catch(e){if(/expired/i.test(e.message)){localStorage.removeItem("pp_dev");fpUi()}throw e}});
+const changePin=go(async()=>{if($("cp_new").value!==$("cp_new2").value)throw new Error("The new PINs do not match");
+ await api("/api/pin/change","POST",{pin:$("cp_old").value,newPin:$("cp_new").value});$("cp_old").value=$("cp_new").value=$("cp_new2").value="";
+ localStorage.removeItem("pp_dev");fpUi();say("PIN changed")});
+
+let wdCfg={feePct:1,feeMin:5,min:10};
+function wdFee(){const a=parseInt($("wdamt").value,10);if(!(a>0)){$("wdfee").textContent="";return}const f=Math.max(Math.round(a*wdCfg.feePct/100),wdCfg.feeMin);$("wdfee").textContent="Fee "+kes(f)+" · total taken from your balance "+kes(a+f)}
+async function loadWd(){const r=await api("/api/withdraw/info");wdCfg=r;
+ $("wdnote").textContent=r.enabled?"Money is sent to the M-Pesa number you choose. Minimum KES "+r.min+". Fee "+r.feePct+"% (at least KES "+r.feeMin+"). You can only use your own number or one you topped up from.":"Withdrawals are not switched on yet.";
+ $("wdbtn").disabled=!r.enabled;const s=$("wdnum");s.innerHTML="";r.numbers.forEach(n=>{const o=E("option",null,loc(n));o.value=loc(n);s.appendChild(o)});
+ const el=$("wdlist");el.innerHTML="";if(!r.items.length)el.textContent="No withdrawals yet";
+ r.items.forEach(w=>{const d=E("div","item");d.appendChild(E("div",null,kes(w.amount)+" to "+ph(w.to)+" · fee "+kes(w.fee)));
+  const lbl={pending:"waiting for M-Pesa",review:"being checked - money is held",success:"sent",failed:"failed - money returned"}[w.status]||w.status;
+  d.appendChild(E("small","note",new Date(w.ts*1000).toLocaleString()+" · "+lbl+(w.receipt?" · "+w.receipt:"")+(w.status==="failed"&&w.reason?" · "+w.reason:"")));el.appendChild(d)})}
+const withdraw=go(async()=>{const st=$("wdstat");const j=await api("/api/withdraw","POST",{amount:$("wdamt").value,phone:$("wdnum").value,pin:$("wdpin").value});
+ $("wdpin").value=$("wdamt").value="";say(j.message);await refresh();
+ for(let i=0;i<20;i++){st.textContent="Waiting for M-Pesa... ("+(i+1)+")";await new Promise(r=>setTimeout(r,3000));const r=await api("/api/withdraw/info");const w=r.items.find(x=>x.id===j.id);
+  if(w&&w.status!=="pending"){st.textContent="";await loadWd();await refresh();return say(w.status==="success"?"Sent "+kes(w.amount)+" to M-Pesa. Receipt "+w.receipt:w.status==="failed"?"Withdrawal failed: "+(w.reason||"")+". Your money was returned.":"M-Pesa has not confirmed yet. Your money is held while we check.",w.status==="success")}}
+ st.textContent="";loadWd();say("Still waiting for M-Pesa. Check Recent withdrawals shortly.")});
+fpUi();
 if(tok){enter()}
 </script></div></body></html>
