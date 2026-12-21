@@ -1,6 +1,6 @@
 # Change "patpesa-app" to a unique name. Your address becomes https://<name>.fly.dev
 # The name must NOT contain "mpesa" or "safaricom".
-app = "patpesa-patooh"
+app = "patpesa"
 primary_region = "iad"
 
 [build]
@@ -12,7 +12,7 @@ primary_region = "iad"
   MPESA_SHORTCODE = "174379"
   TRUST_PROXY = "1"
   # Set after you know your app name:
-  PUBLIC_URL = "https://patpesa-patooh.fly.dev"
+  PUBLIC_URL = "https://patpesa.fly.dev"
 
 [mounts]
   source = "patpesa_data"
